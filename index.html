@@ -11,32 +11,42 @@
 <header id="top">
   <div class="brand">SAKURA DASH <b>АТЛАС</b><span id="upd"></span></div>
   <nav id="tabs">
-    <button data-s="maps">КАРТЫ</button><button data-s="heroes">ГЕРОИ</button><button data-s="objects">ОБЪЕКТЫ</button><button data-s="modes">РЕЖИМЫ</button>
+    <button data-s="tree">ДЕРЕВО</button><button data-s="maps">КАРТЫ</button><button data-s="heroes">ГЕРОИ</button><button data-s="objects">ОБЪЕКТЫ</button><button data-s="modes">РЕЖИМЫ</button><button data-s="items">ПРЕДМЕТЫ И СИЛЫ</button>
   </nav>
+  <div id="crumbs"></div>
 </header>
 <main>
+  <section id="s-tree"><div id="tree"></div></section>
   <section id="s-maps">
-    <div id="mapchips" class="hscroll"></div>
-    <div id="viewer"><svg id="mapsvg" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="vbtns"><button id="zin">+</button><button id="zout">−</button><button id="zfit">⤢</button></div>
-      <div class="schema">СХЕМА · по данным уровня · ⤢ = вся карта</div>
+    <div id="mapbar"><div id="mapchips" class="hscroll"></div><button id="mapall" class="chip">▦ все</button></div>
+    <div id="mapgrid" hidden></div>
+    <div id="viewer">
+      <div id="stage"><svg id="mapsvg" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div class="vbtns"><button id="zin" aria-label="ближе">+</button><button id="zout" aria-label="дальше">−</button><button id="zfit" aria-label="вся карта">⤢</button><button id="zfs" aria-label="на весь экран">⛶</button><button id="zlink" aria-label="ссылка на это место">🔗</button></div>
+        <div class="schema" id="schemalab"></div>
+      </div>
+      <svg id="mini" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
+      <div id="layers" class="hscroll"></div>
     </div>
-    <div id="layers" class="hscroll"></div>
     <div id="mapinfo"></div>
   </section>
   <section id="s-heroes"><div id="herochips" class="hscroll"></div><div id="heroinfo"></div></section>
   <section id="s-objects">
     <div class="filters">
       <div id="catchips" class="hscroll"></div>
-      <div class="row"><input id="onum" inputmode="numeric" placeholder="№"><select id="omap"></select><span id="ocount"></span></div>
+      <div class="row"><input id="onum" inputmode="search" placeholder="№ или имя"><select id="omap"></select><button id="oview" class="chip">☰ список</button></div>
+      <div id="ocount" class="mut small"></div>
     </div>
     <div id="objgrid" class="grid"></div>
   </section>
   <section id="s-modes"><div id="modelist"></div></section>
+  <section id="s-items"><div id="itemlist"></div></section>
   <footer id="foot"></footer>
 </main>
 <div id="sheet" hidden><div class="sheetbg"></div><div class="sheetbody"><button class="close">✕</button><div id="sheetc"></div></div></div>
-<script src="data/meta.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script>
+<div id="toast" hidden></div>
+<script src="data/meta.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script>
+<script src="mapdraw.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
