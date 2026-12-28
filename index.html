@@ -5,7 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14121a">
 <title>SAKURA DASH · Атлас</title>
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" sizes="64x64" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header id="top">
@@ -15,8 +18,10 @@
   </nav>
   <div id="crumbs"></div>
 </header>
+<div id="app">
+<aside id="side"><div class="sidehd"><a href="#tree">ДЕРЕВО ИГРЫ</a><span class="kbd">↑ ↓ ← →</span></div><div id="sidetree"></div><div class="sidehelp"><span class="kbd">/</span> поиск · <span class="kbd">← →</span> соседние · <span class="kbd">Esc</span> закрыть</div></aside>
 <main>
-  <section id="s-tree"><div id="tree"></div></section>
+  <section id="s-tree"><div id="news"></div><div id="treebox"><div id="tree"></div></div><div id="home"></div></section>
   <section id="s-maps">
     <div id="mapbar"><div id="mapchips" class="hscroll"></div><button id="mapall" class="chip">▦ все</button></div>
     <div id="mapgrid" hidden></div>
@@ -29,9 +34,9 @@
       <div id="lvl"><button data-lvl="pic">🖼 Картинка</button><button data-lvl="obj">● Объекты</button><button data-lvl="route">➜ Маршрут</button><button id="lyt" aria-label="слои">⚙ слои</button></div>
       <div id="layers" class="hscroll" hidden></div>
     </div>
-    <div id="mapinfo"></div>
+    <div id="mapinfobox"><div id="mapinfo"></div></div>
   </section>
-  <section id="s-heroes"><div id="herochips" class="hscroll"></div><div id="heroinfo"></div></section>
+  <section id="s-heroes"><div id="herochips" class="hscroll"></div><div id="heroinfo"></div><div id="herosumbox"><div id="herosum"></div></div></section>
   <section id="s-objects">
     <div class="filters">
       <div id="catchips" class="hscroll"></div>
@@ -44,11 +49,14 @@
   <section id="s-items"><div id="itemlist"></div></section>
   <footer id="foot"></footer>
 </main>
-<div id="sheet" hidden><div class="sheetbg"></div><div class="sheetbody"><button class="close">✕</button><div id="sheetc"></div></div></div>
-<div id="search" hidden><div class="sbar"><input id="sq" type="search" inputmode="search" placeholder="Поиск: карта, герой, объект, режим, предмет" autocomplete="off"><button id="sclose">✕</button></div><div id="sres"></div></div>
+<aside id="detail"><div id="dhint"></div></aside>
+</div>
+<div id="sheetbox"><div id="sheet" hidden><div class="sheetbg"></div><div class="sheetbody"><button class="close">✕</button><div id="sheetc"></div></div></div></div>
+<div id="lb" hidden></div>
+<div id="search" hidden><div class="sbar"><input id="sq" type="search" inputmode="search" placeholder="Поиск: карта, герой, объект, режим, предмет" autocomplete="off"><button id="sclose">✕</button></div><div id="schips" class="hscroll"></div><div id="sres"></div></div>
 <div id="toast" hidden></div>
-<script src="data/meta.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script><script src="data/occ.js"></script>
-<script src="mapdraw.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data/meta.js"></script><script src="data/news.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script><script src="data/occ.js"></script>
+<script src="mapdraw.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
