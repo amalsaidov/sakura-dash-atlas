@@ -1,1 +1,1 @@
-{"base": "cap/W/", "ppu": 22, "x0": -76, "y1": 43, "w": 15884, "h": 1012, "tile": 512, "levels": 5, "ext": "webp", "ver": "202612280659", "test": false, "seam_mean": 0.0, "seam_worst": 0.0, "tiles": 1}
+{"base": "cap/W/", "ppu": 20, "x0": -76, "y1": 43, "w": 14440, "h": 920, "tile": 512, "levels": 5, "ext": "webp", "ver": "202612280659", "test": false, "seam_mean": 0.0, "seam_worst": 0.0, "tiles": 1}

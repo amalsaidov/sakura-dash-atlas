@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#14121a">
 <title>SAKURA DASH · Атлас</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header id="top">
-  <div class="brand">SAKURA DASH <b>АТЛАС</b><span id="upd"></span></div>
+  <div class="brand">SAKURA DASH <b>АТЛАС</b><span id="upd"></span><button id="sbtn" aria-label="поиск">🔍 Поиск</button></div>
   <nav id="tabs">
     <button data-s="tree">ДЕРЕВО</button><button data-s="maps">КАРТЫ</button><button data-s="heroes">ГЕРОИ</button><button data-s="objects">ОБЪЕКТЫ</button><button data-s="modes">РЕЖИМЫ</button><button data-s="items">ПРЕДМЕТЫ И СИЛЫ</button>
   </nav>
@@ -26,7 +26,8 @@
         <div class="schema" id="schemalab"></div>
       </div>
       <svg id="mini" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"></svg>
-      <div id="layers" class="hscroll"></div>
+      <div id="lvl"><button data-lvl="pic">🖼 Картинка</button><button data-lvl="obj">● Объекты</button><button data-lvl="route">➜ Маршрут</button><button id="lyt" aria-label="слои">⚙ слои</button></div>
+      <div id="layers" class="hscroll" hidden></div>
     </div>
     <div id="mapinfo"></div>
   </section>
@@ -44,9 +45,10 @@
   <footer id="foot"></footer>
 </main>
 <div id="sheet" hidden><div class="sheetbg"></div><div class="sheetbody"><button class="close">✕</button><div id="sheetc"></div></div></div>
+<div id="search" hidden><div class="sbar"><input id="sq" type="search" inputmode="search" placeholder="Поиск: карта, герой, объект, режим, предмет" autocomplete="off"><button id="sclose">✕</button></div><div id="sres"></div></div>
 <div id="toast" hidden></div>
-<script src="data/meta.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script>
-<script src="mapdraw.js"></script>
-<script src="app.js"></script>
+<script src="data/meta.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script><script src="data/occ.js"></script>
+<script src="mapdraw.js?v=3"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

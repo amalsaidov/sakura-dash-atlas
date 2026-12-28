@@ -48,7 +48,10 @@ function drawBlock(b,m){var x=b.x,y=b.y,w=b.w,h=b.h,s=b.s==null?2:b.s,d=b.d==nul
     o+=L(x,py,x,y-h/2+(bell?h*0.4:0.4),'stroke="#e0b66c" stroke-width="0.12"')+C(x,py,0.25,'fill="#e0b66c"');
     if(bell){var bh2=w/0.645;o+=IMG('img/spr/giant_bell.png',x-w/2,y-h/2+bh2,w,bh2)}
     else o+=R(x,y-h/2+0.4,w,0.8,'fill="#8a5a2b" stroke="#3b2a18" stroke-width="0.06" rx="0.4"');return o;
-  case 'GiantMallet':return R(x,y,w,h,'stroke="#f59e0b" stroke-width="0.06" '+DASH)+L(x-w/2-1,y+h/2,x+w/2+1,y+h/2,'stroke="#8a5a2b" stroke-width="0.35"')+L(x,y+h/2,x,y+h/2-1,'stroke="#8a5a2b" stroke-width="0.25"')+IMG('img/spr/giant_mallet.png',x-w*0.62,y+h/2-0.6,w*1.24,w*1.24/1.963)+T(x,y-h/2+0.8,1.2,'⇓','fill="#f59e0b"');
+  case 'GiantMallet':/* since 28.12 this block builds a wide SPIKED PRESS (the barrel mallet is gone) */
+    o=R(x,y,w,h,'stroke="#e5383b" stroke-width="0.06" '+DASH)+R(x,y+h/2-0.2,w+1.2,0.4,'fill="#6b7080" stroke="#0b0a10" stroke-width="0.05"')+L(x-w*0.3,y+h/2,x-w*0.3,y+h/2-1.6,'stroke="#9aa0b0" stroke-width="0.14"')+L(x+w*0.3,y+h/2,x+w*0.3,y+h/2-1.6,'stroke="#9aa0b0" stroke-width="0.14"')+R(x,y+h/2-1.95,w,0.7,'fill="#8a8f9c" stroke="#0b0a10" stroke-width="0.06"');
+    n=Math.max(3,Math.round(w/0.6));for(i=0;i<n;i++){a=x-w/2+(i+0.5)*w/n;o+='<path d="M'+n2(a-w/n/2)+' '+n2(-(y+h/2-2.3))+' L'+n2(a)+' '+n2(-(y+h/2-2.9))+' L'+n2(a+w/n/2)+' '+n2(-(y+h/2-2.3))+' Z" fill="#e5383b"/>'}
+    return o+T(x,y-h/2+0.8,1.2,'⇓','fill="#e5383b"');
   case 'Crumble':return R(x,y,w,h,'fill="#b9a58a" stroke="#fff" stroke-width="0.07" stroke-dasharray="0.25 0.18"')+L(x-w*0.15,y+h/2,x+w*0.05,y-h/2,'stroke="#3b2a18" stroke-width="0.07"');
   case 'Blink':return R(x,y,w,h,'fill="#a78bfa" fill-opacity=".55" stroke="#ddd6fe" stroke-width="0.08" stroke-dasharray="0.2 0.2"');
   case 'StepPlat':var vv=b.beat==='v';return R(x,y,w,h,'fill="#60a5fa" stroke="#dbeafe" stroke-width="0.07"')+(vv?L(x,y,x,y+s*(b.d||1),'stroke="#60a5fa" stroke-width="0.08" stroke-dasharray="0.3 0.25"'):L(x,y,x+s*(b.d||1),y,'stroke="#60a5fa" stroke-width="0.08" stroke-dasharray="0.3 0.25"'));
