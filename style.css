@@ -416,3 +416,25 @@ body.desk .dc .dtop{display:grid;grid-template-columns:minmax(0,46%) minmax(0,1f
 body.desk .dc.nopx .dtop{display:block}body.desk .dc .dsum{grid-area:sum}body.desk .dc .dpx{grid-area:px;margin-top:0}body.desk .dc .dmeta{grid-area:meta}
 body.desk .dc,body.desk .dgh{scroll-margin-top:8px}body.desk #s-design{max-width:1180px}
 @media(min-width:700px){.dwt td{min-width:96px}.dwt td:first-child{width:auto;white-space:nowrap;font-size:13px}.dwt .dot{display:inline-block;margin:0 5px 0 0}.dwt td span{font-size:12px}}
+
+/* ───────── ЗАДАЧИ: task board */
+.tiles.t5{grid-template-columns:repeat(6,minmax(0,1fr))}.tiles.t5 .tile{grid-column:span 2}.tiles.t5 .tile:nth-child(n+4){grid-column:span 3}.tiles.t5 .tile span{display:block;font-size:10.5px;line-height:1.15;margin-top:3px}
+.tkf{margin-top:8px}.tkf .row{margin-bottom:0}.tkf input{width:100%;font-size:16px;background:var(--pan2)}#tcount{margin-top:4px}#tcount:empty{display:none}
+.tks{display:inline-block;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:800;color:#15131b;vertical-align:1px;letter-spacing:.03em;white-space:nowrap}
+.tkg[hidden]{display:none}.tkl{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:8px}
+.tk{display:flex;gap:9px;align-items:flex-start;background:var(--pan);border-radius:12px;padding:10px 11px;border-left:4px solid var(--c,#55506a);scroll-margin-top:118px;min-width:0}
+.tk[hidden]{display:none}
+.tk.work{--c:#ffd23b}.tk.design{--c:#ff7eb3}.tk.wait{--c:#ff7b7d}.tk.queue{--c:#7fb0ff}.tk.done{--c:#34c26b}
+.tkn{flex:none;min-width:26px;height:26px;border-radius:13px;background:var(--pan2);color:var(--tx);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;padding:0 6px}
+.tkn.ok{background:#1f4a31;color:#8ff0b5}
+.tkb{min-width:0;flex:1}.tkt{display:block;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+.tk p{margin:3px 0 0;font-size:13.5px;line-height:1.35;color:#cfc9e0;overflow-wrap:anywhere}
+.tkc{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:7px;font-size:12px}.tkc a{font-weight:700;text-decoration:none}
+.tkv{display:inline-block;background:#1f4a31;color:#8ff0b5;border:1px solid #2f7a4d;border-radius:6px;padding:1px 7px;font-size:11px;font-weight:700;white-space:nowrap}
+.tki{margin-left:auto;color:var(--mut);font-size:11px}
+.tk.done .tkt{font-weight:700;color:#d9d4e6}
+.tkline{display:block;background:var(--pan);border:1px solid #37324a;border-radius:12px;padding:9px 11px;margin:0 0 10px;font-size:13.5px;line-height:1.45;text-decoration:none;color:var(--tx)}
+.tkline b{color:var(--acc)}.tkline i{font-style:normal;color:var(--mut)}
+#help-tasks .tks{font-size:10.5px;padding:1px 6px}
+body.desk #s-tasks{max-width:1180px}body.desk .tkl{grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}body.desk .tk,body.desk .tkg .dgh{scroll-margin-top:8px}
+@media(min-width:560px){.tiles.t5{grid-template-columns:repeat(5,minmax(0,1fr))}.tiles.t5 .tile,.tiles.t5 .tile:nth-child(n+4){grid-column:auto}.tiles.t5 .tile span{font-size:11px}}

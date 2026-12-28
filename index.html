@@ -8,13 +8,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" sizes="64x64" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header id="top">
   <div class="brand">SAKURA DASH <b>АТЛАС</b><span id="upd"></span><a id="hbtn" class="qm" href="#help" aria-label="справка и легенда" title="справка и легенда">?</a><button id="sbtn" aria-label="поиск">🔍 Поиск</button></div>
   <nav id="tabs">
-    <button data-s="tree">ДЕРЕВО</button><button data-s="maps">КАРТЫ</button><button data-s="heroes">ГЕРОИ</button><button data-s="objects">ОБЪЕКТЫ</button><button data-s="modes">РЕЖИМЫ</button><button data-s="items">ПРЕДМЕТЫ И СИЛЫ</button><button data-s="design">ДИЗАЙН</button><button data-s="probs">ПРОБЛЕМЫ</button>
+    <button data-s="tree">ДЕРЕВО</button><button data-s="maps">КАРТЫ</button><button data-s="heroes">ГЕРОИ</button><button data-s="objects">ОБЪЕКТЫ</button><button data-s="modes">РЕЖИМЫ</button><button data-s="items">ПРЕДМЕТЫ И СИЛЫ</button><button data-s="design">ДИЗАЙН</button><button data-s="probs">ПРОБЛЕМЫ</button><button data-s="tasks">ЗАДАЧИ</button>
   </nav>
   <div id="crumbs"></div>
 </header>
@@ -49,6 +49,7 @@
   <section id="s-items"><div id="itemlist"></div></section>
   <section id="s-probs"><div id="probbox"></div></section>
   <section id="s-design"><div id="designbox"></div></section>
+  <section id="s-tasks"><div id="taskbox"></div></section>
   <section id="s-help"><div id="helpbox"></div></section>
   <footer id="foot"></footer>
 </main>
@@ -59,8 +60,8 @@
 <div id="zv" hidden><div class="zvs"><div class="zvc"></div></div><div class="zvbar"><span class="zvcap"></span><button data-z="in" aria-label="ближе">+</button><button data-z="out" aria-label="дальше">−</button><button data-z="fit" aria-label="по ширине">⤢</button><button data-z="all" aria-label="вся картинка">▣</button><button data-z="x" aria-label="закрыть">✕</button></div></div>
 <div id="search" hidden><div class="sbar"><input id="sq" type="search" inputmode="search" placeholder="Поиск: карта, герой, объект, режим, предмет" autocomplete="off"><button id="sclose">✕</button></div><div id="schips" class="hscroll"></div><div id="sres"></div></div>
 <div id="toast" hidden></div>
-<script src="data/meta.js"></script><script src="data/news.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script><script src="data/occ.js"></script><script src="data/probs.js"></script><script src="data/design.js"></script>
-<script src="mapdraw.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data/meta.js"></script><script src="data/news.js"></script><script src="data/objects.js"></script><script src="data/maps.js"></script><script src="data/heroes.js"></script><script src="data/modes.js"></script><script src="data/items.js"></script><script src="data/occ.js"></script><script src="data/probs.js"></script><script src="data/design.js"></script><script src="data/tasks.js"></script>
+<script src="mapdraw.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
