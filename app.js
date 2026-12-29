@@ -2,6 +2,7 @@
 (function(){
 'use strict';
 var A=window.ATLAS||{},PROBS=A.probs||{items:[],sources:[]},OBJ=A.objects||[],MAPS=A.maps||[],HEROES=A.heroes||[],MODES=A.modes||{modes:[],planned:[]},META=A.meta||{},ITEMS=A.items||null,OCC=A.occ||{},NEWS=A.news||null,DES=A.design||{items:[],groups:[],st:{},bounds:{},tracks:{launch:[],archived:[]}};
+var SHOW=A.showcase||{fps:30,heroes:[]},SHID={};SHOW.heroes.forEach(function(x){SHID[x.set]=x});
 var TASKS=A.tasks||{groups:[],counts:{},statuses:{},total:0,updated:''},TKID={},TKG={};
 var TKABOUT={work:'делается прямо сейчас',design:'сначала рисуется макет или план',wait:'нужен ответ владельца, без него не двигается',queue:'номер = порядок работы',done:'новые сверху, с версией игры'};
 TASKS.groups.forEach(function(g){TKG[g.key]=g;g.items.forEach(function(t){TKID[t.id]=t})});
@@ -53,12 +54,13 @@ var cur='tree';
 function setHash(h){if(!RENDER)history.replaceState(null,'','#'+h)}
 function crumbs(list){$('#crumbs').innerHTML=[['Игра','tree']].concat(list).map(function(c){return '<a href="#'+c[1]+'">'+esc(c[0])+'</a>'}).join('<i>›</i>')}
 var INIT={};function ensure(s){if(INIT[s])return;INIT[s]=1;if(s==='modes')renderModes();else if(s==='items')renderItems();else if(s==='help')renderHelp();else if(s==='design')renderDesign();else if(s==='tasks')renderTasks()}
+var shT=null;
 function show(s){ensure(s);cur=s;document.body.dataset.s=s;var hb=$('#hbtn');if(hb)hb.href='#help'+(s!=='help'&&s!=='tree'?'/'+s:'');$$('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.s===s);if(b.dataset.s===s&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'})});
   $$('main section').forEach(function(x){x.classList.toggle('on',x.id==='s-'+s)});updPanes()}
 $$('#tabs button').forEach(function(b){b.onclick=function(){location.hash='#'+b.dataset.s;window.scrollTo(0,0)}});
-function route(){var h=decodeURIComponent(location.hash.replace(/^#/,'')),p=h.split('/');if(p[0]==='search'){openSearch(p.slice(1).join('/'));p=['tree']}
-  var s=['tree','maps','heroes','objects','modes','items','probs','design','tasks','help'].indexOf(p[0])>=0?p[0]:'tree';
-  closeSheet(true);show(s);
+function route(){var h=decodeURIComponent(location.hash.replace(/^#/,''));shT=null;h=h.replace(/\?t=([\d.]+)$/,function(_,x){shT=+x;return ''});if(shT==null&&!route.qsUsed){route.qsUsed=1;var qs=/[?&]t=([\d.]+)/.exec(location.search);if(qs)shT=+qs[1]}var p=h.split('/');if(p[0]==='search'){openSearch(p.slice(1).join('/'));p=['tree']}
+  var s=['tree','maps','heroes','showcase','objects','modes','items','probs','design','tasks','help'].indexOf(p[0])>=0?p[0]:'tree';
+  closeSheet(true);if(s!=='showcase'){var shv0=$('#shv');if(shv0)shv0.pause()}show(s);
   if(s==='tree'){crumbs([]);openTreePath(p.slice(1))}
   else if(s==='maps'){var o={};p.slice(2).forEach(function(q){if(/^o\d+$/.test(q))o.hl=+q.slice(1);else if(q[0]==='@'){var v=q.slice(1).split(',').map(Number);if(v.length>=3&&v.every(isFinite))o.view=v}else if(q==='pic'||q==='obj'||q==='route')o.lvl=q});
     openMap(MID[p[1]]?p[1]:(curMap?curMap.id:MAPS[0].id),o);if(DESK&&o.hl&&ON[o.hl])objSheet(o.hl)}
@@ -70,6 +72,7 @@ function route(){var h=decodeURIComponent(location.hash.replace(/^#/,'')),p=h.sp
   else if(s==='probs')openProbs(p.slice(1))
   else if(s==='design')openDesign(p.slice(1))
   else if(s==='tasks')openTasks(p.slice(1))
+  else if(s==='showcase')openShow(p[1],shT)
   else if(s==='help'){crumbs([['Справка и легенда','help']]);var he=p[1]&&document.getElementById('help-'+p[1]);if(he)he.scrollIntoView({block:'start'});else{window.scrollTo(0,0);var hm=$('main');if(hm)hm.scrollTop=0}}
   syncTree()}
 function focusCard(id){var e=id&&document.getElementById(id);if(e){var dd=e.querySelector('details.more');if(dd)dd.open=true;e.scrollIntoView({block:'center'});e.style.outline='2px solid var(--acc)';setTimeout(function(){e.style.outline=''},2500)}else if(DESK){var mn=$('main');if(mn)mn.scrollTop=0}}
@@ -131,12 +134,12 @@ function mapNode(m){var tot=0;Object.keys(m.counts).forEach(function(k){tot+=m.c
   return tnode('maps/'+m.id,'<span class="th" style="box-shadow:inset 0 0 0 2px '+STC[m.status]+'"'+bg(sm(mthumb(m)))+'></span>',(m.letter?m.letter+' · ':'')+m.name,(STL[m.status]||m.group)+(ARCH[m.id]?' · в архиве':'')+' · '+tot+' объектов'+(m.cap?'':' · схема')+pt('map',m.id),null,'map',m.id)}
 function pt(t,id){var c=pcount(t,id);return c.open?' · ⚠ '+c.open:''}
 function probLeaf(p){return tleaf('probs/'+p.id,p.img?th(p.img):thTxt('⚠',SEVC[p.sev]),'#'+p.id+' '+p.title,(p.status==='fixed'?'исправлено · ':'')+p.where)}
-var TOP=[['maps','Трассы','🗺'],['arenas','Финалы и арены','🏟'],['heroes','Герои','🧍'],['objects','Объекты по категориям','⚙'],['items','Предметы и силы','⚔'],['modes','Режимы','🎮'],['design','Дизайн','🎨'],['probs','Проблемы игры','⚠'],['tasks','Задачи','☑']];
+var TOP=[['maps','Трассы','🗺'],['arenas','Финалы и арены','🏟'],['heroes','Герои','🧍'],['showcase','Показ героев','🎬'],['objects','Объекты по категориям','⚙'],['items','Предметы и силы','⚔'],['modes','Режимы','🎮'],['design','Дизайн','🎨'],['probs','Проблемы игры','⚠'],['tasks','Задачи','☑']];
 function kidsFor(kind,arg){var h='',m,o;
-  if(kind==='root'){var cnt={maps:MAPS.filter(function(x){return x.group==='Трасса'}).length,arenas:MAPS.filter(function(x){return x.group!=='Трасса'}).length,heroes:HEROES.length,objects:OBJ.length,items:ITEMS?(ITEMS.weapons||[]).length+(ITEMS.skills||[]).length:0,modes:MODES.modes.length,design:DES.items.length,probs:PROBS.items.filter(function(p){return p.status==='open'}).length,tasks:TASKS.total};
+  if(kind==='root'){var cnt={maps:MAPS.filter(function(x){return x.group==='Трасса'}).length,arenas:MAPS.filter(function(x){return x.group!=='Трасса'}).length,heroes:HEROES.length,objects:OBJ.length,items:ITEMS?(ITEMS.weapons||[]).length+(ITEMS.skills||[]).length:0,modes:MODES.modes.length,design:DES.items.length,probs:PROBS.items.filter(function(p){return p.status==='open'}).length,tasks:TASKS.total,showcase:SHOW.heroes.filter(function(x){return x.status==='ok'}).length+' из '+SHOW.heroes.length};
     var pic={maps:MID.M&&mthumb(MID.M),arenas:MID.final_saws&&mthumb(MID.final_saws),heroes:HEROES[0]&&HEROES[0].ava,objects:ON[3]&&ON[3].img,items:ITEMS&&ITEMS.weapons&&ITEMS.weapons[1]&&ITEMS.weapons[1].img,modes:(MODES.modes[0]||{}).img};
-    var sub={maps:'13 карт по буквам: снимок, объекты, маршрут',arenas:'финалы, башня, лобби, старые карты',heroes:'анимации, сравнение, суперсилы',objects:'убивает · толкает · физика · декор',items:'оружие, удар, суперсилы, бонусы',modes:'правила, победа, вылет',design:'макеты и решения: статус, история, версии, как устроено',probs:'что сломано или мешает: открытые и исправленные',tasks:'что сделано, что в сборке, что в очереди'};
-    return TOP.filter(function(t){return (t[0]!=='probs'||PROBS.items.length)&&(t[0]!=='design'||DES.groups.length)&&(t[0]!=='tasks'||TASKS.total)}).map(function(t){return tnode(t[0],pic[t[0]]?th(pic[t[0]],t[0]==='heroes'||t[0]==='items'?'sq contain':''):thTxt(t[2],'#322d40'),t[1],sub[t[0]],cnt[t[0]],'top',t[0])}).join('')}
+    var sub={maps:'13 карт по буквам: снимок, объекты, маршрут',arenas:'финалы, башня, лобби, старые карты',heroes:'анимации, сравнение, суперсилы',objects:'убивает · толкает · физика · декор',items:'оружие, удар, суперсилы, бонусы',modes:'правила, победа, вылет',design:'макеты и решения: статус, история, версии, как устроено',probs:'что сломано или мешает: открытые и исправленные',tasks:'что сделано, что в сборке, что в очереди',showcase:'ролик на героя: бег, прыжки, удары, предметы; оглавление по времени'};
+    return TOP.filter(function(t){return (t[0]!=='probs'||PROBS.items.length)&&(t[0]!=='design'||DES.groups.length)&&(t[0]!=='tasks'||TASKS.total)&&(t[0]!=='showcase'||SHOW.heroes.length)}).map(function(t){return tnode(t[0],pic[t[0]]?th(pic[t[0]],t[0]==='heroes'||t[0]==='items'?'sq contain':''):thTxt(t[2],'#322d40'),t[1],sub[t[0]],cnt[t[0]],'top',t[0])}).join('')}
   if(kind==='top'){
     if(arg==='maps')return MAPS.filter(function(x){return x.group==='Трасса'}).map(mapNode).join('');
     if(arg==='arenas'){var g={};MAPS.filter(function(x){return x.group!=='Трасса'}).forEach(function(x){(g[x.group]=g[x.group]||[]).push(x)});
@@ -148,6 +151,7 @@ function kidsFor(kind,arg){var h='',m,o;
         (ITEMS.skills||[]).map(function(s){return tleaf('items/skill_'+s.set,th(s.ava,'sq'),(s.hero||'')+': '+(s.implemented===false?'суперсилы пока нет':(s.name_ru||s.skill_name||'')),s.implemented===false?'':'суперсила'+(s.cooldown_s!=null?' · перезарядка '+s.cooldown_s+' с':''))}).join('')}
     if(arg==='probs')return tleaf('probs',thTxt('☰','#322d40'),'Все проблемы списком','фильтры по важности, карте, герою')+SEVS.map(function(k){var n=PROBS.items.filter(function(p){return p.status==='open'&&p.sev===k}).length;return n?tnode('probs/'+k,thTxt(n,SEVC[k]),SEVN[k],'открытые',null,'psev',k):''}).join('')+
       (function(){var n=PROBS.items.filter(function(p){return p.status==='fixed'}).length;return n?tnode('probs/fixed',thTxt(n,'#2c7a4b'),'ИСПРАВЛЕНО','по сообщениям коммитов игры',null,'psev','fixed'):''})();
+    if(arg==='showcase')return SHOW.heroes.map(function(x){return tleaf('showcase/'+x.set,th(x.ava,'sq'),x.name,x.status==='ok'?'ролик '+shTime(x.dur||0)+' · '+(x.chapters.length?x.chapters.length+' '+plur(x.chapters.length,'глава','главы','глав'):'без оглавления'):'ещё не записано')}).join('');
     if(arg==='tasks')return tleaf('tasks',thTxt('☰','#322d40'),'Все задачи списком','обновлено '+TASKS.updated)+TASKS.groups.map(function(g){return tleaf('tasks/'+g.key,thTxt(g.items.length,'#322d40'),g.label.toUpperCase(),TKABOUT[g.key])}).join('');
     if(arg==='design')return tleaf('design',thTxt('☰','#322d40'),'Весь дизайн списком','все группы и карточки')+DES.groups.map(function(g){var n=DES.items.filter(function(d){return d.group===g.key}).length;return tnode('design/'+g.key,thTxt(n,'#322d40'),g.name,g.about,null,'dgroup',g.key)}).join('');
     if(arg==='modes'){var gs=[];MODES.modes.forEach(function(x){if(gs.indexOf(x.group)<0)gs.push(x.group)});
@@ -174,7 +178,7 @@ function openTreePath(parts){route.busy=true;var acc='';parts.forEach(function(q
   if(acc){var d2=$('#tree details[data-p="'+acc.replace(/"/g,'')+'"]');if(d2)d2.scrollIntoView({block:'start'})}setTimeout(function(){route.busy=false},50)}
 /* desktop: a click on a map / hero / object / category row also opens it in the middle pane (the row stays open) */
 $('#tree').addEventListener('click',function(e){if(!DESK)return;var sm=e.target.closest('summary');if(!sm)return;var d=sm.parentNode,k=d.dataset.k,a=d.dataset.a;
-  var go=k==='map'?'maps/'+a:k==='hero'?'heroes/'+a:k==='obj'?'objects/'+a:k==='cat'?'objects/cat/'+a:k==='top'?{heroes:'heroes/compare',objects:'objects',items:'items',modes:'modes',probs:'probs',design:'design',tasks:'tasks'}[a]:k==='dgroup'?'design/g/'+a:k==='root'?'tree':null;
+  var go=k==='map'?'maps/'+a:k==='hero'?'heroes/'+a:k==='obj'?'objects/'+a:k==='cat'?'objects/cat/'+a:k==='top'?{heroes:'heroes/compare',objects:'objects',items:'items',modes:'modes',probs:'probs',design:'design',tasks:'tasks',showcase:'showcase'}[a]:k==='dgroup'?'design/g/'+a:k==='root'?'tree':null;
   if(!go||d.classList.contains('cur'))return;if(d.open||k==='root')e.preventDefault();location.hash='#'+go});
 function treeTarget(){var n=[],leaf=null,m,h=decodeURIComponent(location.hash.slice(1)).split('/');
   if(cur==='maps'&&curMap){m=curMap;n=m.group==='Трасса'?['maps','maps/'+m.id]:['arenas','arenas/'+m.group,'maps/'+m.id];
@@ -184,6 +188,7 @@ function treeTarget(){var n=[],leaf=null,m,h=decodeURIComponent(location.hash.sl
   else if(cur==='modes'){n=['modes'];var mo=MODES.modes.filter(function(x){return x.key===h[1]})[0];if(mo){n.push('modes/'+mo.group);leaf='modes/'+mo.key}}
   else if(cur==='items'){n=['items'];if(h[1])leaf='items/'+h[1]}
   else if(cur==='design'){n=['design'];var di=DID[h[1]];if(di){n.push('design/'+di.group);leaf='design/'+di.id}else if(h[1]==='g'&&h[2])n.push('design/'+h[2]);else leaf='design'}
+  else if(cur==='showcase'){n=['showcase'];if(shCur)leaf='showcase/'+shCur}
   else if(cur==='tasks'){n=['tasks'];leaf='tasks'+(TKG[h[1]]?'/'+h[1]:'')}
   else if(cur==='probs'){n=['probs'];var pp=PID[h[1]];if(pp){n.push('probs/'+(pp.status==='fixed'?'fixed':pp.sev));leaf='probs/'+pp.id}else leaf='probs'}
   return {n:n,leaf:leaf}}
@@ -547,7 +552,7 @@ function renderItems(){var I=ITEMS,h='';if(!I){$('#itemlist').innerHTML='<p clas
   $('#itemlist').innerHTML=h}
 
 /* ───────── SEARCH across everything. Rank: name match, then tags, then description (description only for stems of 4+ letters). */
-var SIDX=null,scat='',STYPES=['Карты','Герои','Анимации','Объекты','Режимы','Предметы и силы','Проблемы','Дизайн','Задачи'];
+var SIDX=null,scat='',STYPES=['Карты','Герои','Анимации','Объекты','Режимы','Предметы и силы','Проблемы','Дизайн','Задачи','Показ героев'];
 function norm(s){return String(s==null?'':s).toLowerCase().replace(/ё/g,'е')}
 function toks(s){return norm(s).replace(/[^a-zа-я0-9]+/g,' ').trim()}
 function stem(w){return w.length>=4&&/[аеиоуыяьюй]$/.test(w)?w.slice(0,-1):w}
@@ -564,6 +569,8 @@ function sidx(){if(SIDX)return SIDX;var a=[];
     if(ITEMS.attack)add('Предметы и силы',ITEMS.attack.name||'АТАКА','удар без оружия','','items/attack','удар атака тычок толчок выпад attack',ITEMS.attack.text||'')}
   PROBS.items.forEach(function(p){add('Проблемы','#'+p.id+' '+p.title,(p.status==='fixed'?'ИСПРАВЛЕНО':SEVN[p.sev])+' · '+p.where,p.img,'probs/'+p.id,'проблема баг ошибка '+(p.status==='fixed'?'исправлено':'открыто')+' '+SEVN[p.sev],p.text+' '+p.where)});
   TASKS.groups.forEach(function(g){g.items.forEach(function(t){add('Задачи',t.title,g.label.toUpperCase()+(t.note?' · '+t.note:'')+(t.ver?' · VER '+t.ver:''),'','tasks/'+t.id,'задача '+g.label+' '+t.id+' '+t.src+' '+t.ver,t.note)})});
+  SHOW.heroes.forEach(function(x){add('Показ героев','Показ: '+x.name,x.status==='ok'?'ролик '+shTime(x.dur||0)+' · '+(x.chapters.length?x.chapters.length+' '+plur(x.chapters.length,'глава','главы','глав'):'без оглавления'):'ещё не записано',x.ava,'showcase/'+x.set,x.set+' показ ролик видео сценарий запись','','sq');
+    (x.chapters||[]).forEach(function(c){add('Показ героев',x.name+': '+c.ru,'ролик, '+shTime(c.t),x.ava,'showcase/'+x.set+'?t='+c.t,'показ ролик видео момент','','sq')})});
   DES.items.forEach(function(d){var p=dFirstPic(d),g=DES.groups.filter(function(x){return x.key===d.group})[0];add('Дизайн',d.title,(DES.st[d.status]||'')+(d.stage?' · '+d.stage:'')+(g?' · '+g.name:''),p?p.pre:'','design/'+d.id,'дизайн макет '+(d.tags||'')+' '+(g?g.name:'')+' '+(DES.st[d.status]||''),d.summary.join(' ')+' '+d.next+' '+(d.history||[]).map(function(x){return x.t}).join(' '))});
   return SIDX=a}
 /* per word: 3 = in the name, 2 = in the tags, 1 = in the description; 0 = no match. Digits must equal a whole token (24 is not 240). */
@@ -809,6 +816,43 @@ function openTasks(q){var t=TKID[q[0]],g=TKG[q[0]];crumbs([['Задачи','task
   else{window.scrollTo(0,0);var mn=$('main');if(mn&&DESK)mn.scrollTop=0}}
 function tkLine(){var c=TASKS.counts;if(!TASKS.total)return '';
   return '<a class="tkline" href="#tasks"><b>Задачи:</b> '+(c.done||0)+' сделано · '+(c.work||0)+' в сборке'+(c.design?' · '+c.design+' рисуется':'')+' · '+(c.queue||0)+' в очереди · '+(c.wait||0)+' '+plur(c.wait||0,'ждёт','ждут','ждут')+' владельца <i>→</i></a>'}
+
+/* ───────── ПОКАЗ ГЕРОЕВ: one long scripted video per hero (data/showcase.js, built by `build.py showcase` from ~/goober-diag/loop/shots/showcase_<set>_latest.mp4 + .json).
+   #showcase/<set> and #showcase/<set>?t=<seconds>. Chapter rows seek the video; the current chapter is highlighted while it plays; frame step = 1/fps. */
+var shCur=null,shRate=1;
+function shTime(t,ms){t=Math.max(0,+t||0);var m=Math.floor(t/60),s=ms?(t-m*60):Math.floor(t-m*60);return m+':'+(s<10?'0':'')+(ms?s.toFixed(2):s)}
+function shChips(on){return '<div id="shchips" class="hscroll">'+SHOW.heroes.map(function(x){return '<a class="chip '+(on===x.set?'on':'')+(x.status==='ok'?'':' norec')+'" href="#showcase/'+x.set+'">'+(x.ava?'<img class="av" loading="lazy" src="'+sm(x.ava)+'">':'')+esc(x.name)+(x.status==='ok'?'':'<span class="shno">нет записи</span>')+'</a>'}).join('')+'</div>'}
+function shLinks(){if(!SHOW.heroes.length)return '';return '<div class="card" id="shplay"><h2>Запустить сценарий в игре</h2><p class="small">Тот же сценарий, но вживую: игра сама ведёт героя. <span class="dsg">'+esc(SHOW.note||'появится со следующей сборкой игры')+'</span></p><div class="shl">'+
+  SHOW.heroes.map(function(x){return '<a class="shrow" href="'+esc(x.play)+'" target="_blank" rel="noopener">'+(x.ava?'<img class="av" loading="lazy" src="'+sm(x.ava)+'">':'')+'<span>'+esc(x.name)+'</span><i>открыть в игре →</i></a>'}).join('')+'</div></div>'}
+function renderShow(set,t){var x=SHID[set],F=SHOW.fps||30;shCur=set;
+  var h='<div class="card"><h2>Показ героев</h2><p class="small">На каждого героя один длинный ролик по одному и тому же сценарию: появление, бег, прыжки, удары, потом каждый предмет по очереди, потом манекены, боты и паркур. Нажмите строку оглавления, чтобы перейти к этому месту.</p></div>'+shChips(set);
+  if(!x)h+='<p class="mut">Героев пока нет.</p>';
+  else if(x.status!=='ok')h+='<div class="card"><h2>'+esc(x.name)+'</h2><p class="mut dempty">'+(x.status==='big'?'Запись есть, но файл слишком большой ('+String(x.mb).replace('.',',')+' МБ, можно до 25 МБ). Ролик не выложен.':'Ещё не записано. Ролик появится здесь сам, когда его запишут.')+'</p></div>';
+  else{h+='<div class="shgrid"><div class="card shp"><video id="shv" controls playsinline preload="metadata" src="'+esc(x.video)+'#t='+(t>0?t:0.1)+'"></video>'+
+      '<div class="shbar"><span class="shlab">Скорость</span>'+[0.25,0.5,1].map(function(r){return '<button class="chip shr'+(r===shRate?' on':'')+'" data-r="'+r+'">'+String(r).replace('.',',')+'×</button>'}).join('')+'</div>'+
+      '<div class="shbar"><button class="chip shf" data-f="-1">−1 кадр</button><button class="chip shf" data-f="1">+1 кадр</button><span id="shpos" class="mut small"></span><button class="chip" id="shlink">🔗 ссылка на этот момент</button></div>'+
+      '<p class="small mut shmeta">'+(x.ver?'версия игры '+esc(x.ver):'версия игры не указана')+' · записано '+esc(x.rec||'?')+(x.dur?' · длина '+shTime(x.dur):'')+' · '+String(x.mb).replace('.',',')+' МБ</p></div>'+
+      '<div class="card shc"><h2>Оглавление <small class="mut">· '+esc(x.name)+'</small></h2>'+(x.chapters.length?'<div class="shl" id="shl">'+x.chapters.map(function(c,i){return '<button class="shrow" data-i="'+i+'" data-t="'+c.t+'"><b>'+shTime(c.t)+'</b><span>'+esc(c.ru)+'</span></button>'}).join('')+'</div>':'<p class="mut dempty">Оглавления для этого ролика пока нет.</p>')+'</div></div>'}
+  h+=shLinks();$('#showbox').innerHTML=h;
+  var v=$('#shv');if(!v)return;
+  var rows=$$('#shl .shrow'),pos=$('#shpos'),last=-2;
+  function upd(){var ct=v.currentTime||0,k=-1;for(var i=0;i<x.chapters.length;i++)if(x.chapters[i].t<=ct+0.05)k=i;
+    if(pos)pos.textContent=shTime(ct,1)+' · кадр '+Math.floor(ct*F+0.001);
+    if(k!==last){last=k;rows.forEach(function(r,i){r.classList.toggle('on',i===k)})}}
+  function seek(tt,play){tt=Math.max(0,Math.min(tt,(v.duration||x.dur||1e9)-0.01));try{v.currentTime=tt}catch(e){}if(play){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}upd()}
+  v.playbackRate=shRate;v.addEventListener('loadedmetadata',function(){v.playbackRate=shRate;upd()});
+  ['timeupdate','seeked','seeking'].forEach(function(e){v.addEventListener(e,upd)});
+  v.addEventListener('play',function tick(){upd();if(!v.paused&&!v.ended&&document.body.contains(v))requestAnimationFrame(tick)});
+  v._seek=seek;
+  rows.forEach(function(r){r.onclick=function(){seek(+r.dataset.t+0.02,true);setHash('showcase/'+set+'?t='+r.dataset.t)}});
+  $$('#showbox .shr').forEach(function(b){b.onclick=function(){shRate=+b.dataset.r;v.playbackRate=shRate;$$('#showbox .shr').forEach(function(o){o.classList.toggle('on',o===b)})}});
+  $$('#showbox .shf').forEach(function(b){b.onclick=function(){v.pause();var f=Math.floor((v.currentTime||0)*F+0.001)+(+b.dataset.f);seek((Math.max(0,f)+0.5)/F,false)}});
+  $('#shlink').onclick=function(){copyLink('showcase/'+set+'?t='+(Math.round((v.currentTime||0)*100)/100))};
+  upd()}
+function openShow(set,t){var x=SHID[set]||SHOW.heroes.filter(function(q){return q.status==='ok'})[0]||SHOW.heroes[0];set=x?x.set:null;
+  crumbs([['Показ героев','showcase']].concat(x?[[x.name,'showcase/'+x.set]]:[]));
+  var v=$('#shv');if(shCur===set&&$('#showbox').firstChild){if(t!=null&&v&&v._seek)v._seek(t,false);return}
+  renderShow(set,t);window.scrollTo(0,0);var mn=$('main');if(mn&&DESK)mn.scrollTop=0}
 
 /* ───────── landing: ЧТО НОВОГО strip (game deploys + atlas passes) and, on desktop, picture cards of every section */
 function renderHome(){var h='',N=NEWS;
