@@ -379,6 +379,19 @@ function heroGaps(h){var g=[],one=h.states.filter(function(s){return s.single&&s
   h.states.forEach(function(s){if(s.dup&&s.dup.length&&!s.single)g.push(['i','«'+s.name+'»: '+s.n+' кадров, уникальных '+(s.n-s.dup.length),'повторы — так задумано: кадры '+s.dup.map(function(k){return n2d(k)}).join(', ')+' дублируют другие'])});
   return g}
 function n2d(k){return (k<10?'0':'')+k}
+function movesCard(h){var m=h.moves;if(!m)return '';
+  var o='<div class="card" id="hmoves"><h3 style="margin-top:0">Приёмы</h3>';
+  o+='<p><b>Рывок в две фазы.</b> Сначала бросок, потом торможение: последние 0,15 с рывка и ещё 0,15 с после него герой гасит скорость, из-под ног летит пыль. Прыжок отменяет торможение. '+esc(m.dash)+' '+esc(m.brake)+'</p>';
+  o+='<p><b>Удар в воздухе.</b> У каждого героя свои кадры: сгруппировался и бьёт ногой вниз-вперёд до самой земли.</p>';
+  o+='<p><b>«Комета».</b> Нажми удар в воздухе во время рывка (или в первые 0,6 с после его начала), один раз за рывок. Короткий замах — и герой летит вперёд 0,45 с со скоростью 22 блока в секунду, сильно отбрасывает и подбрасывает соперника, пролетает насквозь и может задеть двоих. Промахнулся и приземлился — четверть секунды беззащитен. '+esc(m.comet)+'</p>';
+  o+='<p><b>Серия кулаком по нажатиям.</b> Одно нажатие — один удар, пять быстрых нажатий — ровно пять ударов. Следующий удар надо нажать не позже чем через 0,45 с после предыдущего, иначе серия начнётся заново. Если кнопку держать, повторяется только первый удар. В серии можно разворачиваться; бег на это время вдвое медленнее. Над кнопкой удара горят точки 1–5.</p>';
+  if(m.fist&&m.fist.length)o+='<div class="nums">'+m.fist.map(function(x,i){return '<span>'+(i+1)+'. '+esc(x)+'</span>'}).join('')+'</div>';
+  if(m.weapons&&m.weapons.length){o+='<p><b>Серии с оружием.</b> У каждого из четырёх видов оружия своя серия, последний удар — добивающий. Один заряд тратится на серию, в которой было попадание; у броска — на каждый бросок (их четыре).</p>';
+    m.weapons.forEach(function(w){o+='<div class="nums"><span><b>'+esc(w.cls)+'</b></span>'+w.steps.map(function(x,i){return '<span>'+(i+1)+'. '+esc(x)+'</span>'}).join('')+'</div>'})}
+  if(m.style)o+='<p>'+esc(m.style)+'</p>';
+  o+='<p><b>Предмет в руке.</b> Оружие лежит в кулаке героя во всех позах — когда стоит, бежит, прыгает, падает, делает рывок — а не висит посередине тела.</p>';
+  if(m.rim)o+='<p><b>Контур.</b> '+esc(m.rim)+'</p>';
+  return o+'<p class="mut small">В игре с 29.12. Попробовать всё можно в <a href="#modes/ring">тренировочном ринге</a>; цифры ударов — в разделе <a href="#items">«Предметы и силы»</a>.</p></div>'}
 function skillCard(h){var s=h.skill;if(!s)return '';
   var o='<div class="card" id="hskill"><h3 style="margin-top:0">Суперсила</h3>';
   if(!s.implemented)return o+'<div class="miss">Суперсилы в игре пока нет: кнопка СИЛА для героя скрыта.</div><p class="mut small">Сверено с RacerSkill.cs, коммит '+esc(s.checked)+'.</p></div>';
@@ -397,6 +410,7 @@ function heroSum(h){var z=h.size||{},ren=HEROES[0],isRen=h===ren,g=heroGaps(h),o
   if(z.live_h)o+='<div class="okbox"><b>Сверено с игрой:</b> в живой сборке VER '+esc(z.live_ver||'?')+' герой стоит ростом <b>'+fmtU(z.live_h)+' u</b>, бежит <b>'+fmtU(z.run_h)+' u</b> (по коду '+fmtU(z.h)+' и '+fmtU(z.code_run_h)+'; точность ±0,02 u). Все пятеро стоя одного роста — так и в игре. В беге голова ниже на 0,25–0,35 u из-за наклона.</div>';
   if(z.shot_idle||z.shot_run)o+='<div class="lshots">'+[['shot_idle','стоит'],['shot_run','бежит']].map(function(q){return z[q[0]]?'<figure><img loading="lazy" src="'+z[q[0]]+'" data-big="'+z[q[0]]+'" data-cap="'+esc(h.name)+' '+q[1]+' · кадр живой игры, слева линейка: толстая 0–1 u, тонкая 1–2 u" alt=""><figcaption>'+q[1]+' · кадр игры</figcaption></figure>':''}).join('')+'</div>'+(z.idle_old?'<div class="warnbox"><b>Стоит — старый спрайт, не совпадает с бегом.</b> '+esc(z.note||'')+'</div>':(z.note?'<p class="mut small">'+esc(z.note)+'</p>':''));
   o+='<p class="mut small">'+(isRen?'Рен — эталон: все пятеро в позе «Стоит»':'Слева Рен, справа '+esc(h.name))+', одна линия земли и один масштаб. Игра рисует все кадры всех героев в одной плотности: 220 px картинки = 1,9 u (CharacterRunner.cs); это размер холста бега, а не рост героя. Рост = закрашенная часть первого кадра «Стоит». На кадрах игры метка «YOU» закрывает макушку. Не зеркалится. <a class="qm" href="#help/heroes">?</a></p></div>';
+  o+=movesCard(h);
   o+=skillCard(h);
   o+='<div class="card" id="hgaps"><h3 style="margin-top:0">Чего не хватает</h3>'+(g.length?'<ul class="gaps">'+g.map(function(x){return '<li class="'+x[0]+'"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></li>'}).join('')+'</ul>':'<p class="small" style="color:#7fe3a2">Все состояния есть, у каждого своя анимация.</p>')+'</div>';
   if(h.menu.length)o+='<div class="card"><h3 style="margin-top:0">Позы для меню (статичные картинки)</h3><div class="menu">'+h.menu.map(function(m){return '<figure><img loading="lazy" src="'+m.img+'"><figcaption>'+esc(m.id)+'</figcaption></figure>'}).join('')+'</div></div>';

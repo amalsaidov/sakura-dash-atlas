@@ -75,6 +75,21 @@ function drawBlock(b,m){var x=b.x,y=b.y,w=b.w,h=b.h,s=b.s==null?2:b.s,d=b.d==nul
   case 'Bumper':return C(x,y,w/2,'fill="#f3e8d0" stroke="#b91c1c" stroke-width="0.22"')+C(x,y,w/6,'fill="#b91c1c"');
   case 'SpinBlock':return R(x,y,w,h,'fill="#7c6f9b" stroke="#ddd6fe" stroke-width="0.08"')+T(x,y,Math.min(w,h)*0.7,'↻','fill="#ddd6fe"');
   case 'Sign':var bc=b.c==='risky'?'#ff8577':b.c==='safe'?'#9eff99':'#e8d5a8';return (d>0&&b.d!=null?L(x,y-h/2,x,y-h/2-d,'stroke="#8a5a2b" stroke-width="0.15"'):'')+R(x,y,w,h,'fill="'+bc+'" stroke="#3b2a18" stroke-width="0.08" rx="0.15"')+'<g transform="rotate('+(-s)+' '+n2(x)+' '+n2(-y)+')">'+T(x,y,Math.min(w,h)*0.8,'➜','fill="#3b2a18"')+'</g>';
+  case 'KillBlock':var kmv=/mv=(-?[\d.]+),(-?[\d.]+)/.exec(b.beat||''),ksp=/spk=([LRTB]+)/.exec(b.beat||'');o='';
+    if(kmv)o+=R(x+ +kmv[1],y+ +kmv[2],w,h,'fill="#e5383b" fill-opacity=".1" stroke="#e5383b" stroke-width="0.06" stroke-dasharray="0.3 0.2"');
+    o+=R(x,y,w,h,'fill="#6b6478" stroke="#e5383b" stroke-width="0.12"');
+    if(ksp&&ksp[1].indexOf('B')>=0){var kp='',kk=Math.max(2,Math.round(w/0.5));for(i=0;i<=kk;i++){kp+=n2(x-w/2+w*i/kk)+','+n2(-(y-h/2-(i%2?0.45:0)))+' '}o+='<polyline points="'+kp+'" fill="none" stroke="#ffd0d0" stroke-width="0.1"/>'}return o;
+  case 'LaserBeam':var lb=b.beat||'',lmv=/mv=(-?[\d.]+),(-?[\d.]+)/.exec(lb),lc='stroke="#ff2d55" stroke-width="0.22" stroke-linecap="round"';
+    if(/rot=1/.test(lb))return C(x,y,w/2,'fill="#ff2d55" fill-opacity=".07" stroke="#ff2d55" stroke-width="0.05" stroke-dasharray="0.3 0.25"')+L(x,y,x+w/2*0.7,y+w/2*0.7,lc)+C(x,y,0.22,'fill="#ffd23b" stroke="#ff2d55" stroke-width="0.08"');
+    var lhz=w>=h;o=lhz?L(x-w/2,y,x+w/2,y,lc):L(x,y-h/2,x,y+h/2,lc);
+    if(lmv){var lx=x+ +lmv[1],ly=y+ +lmv[2];o+=(lhz?L(lx-w/2,ly,lx+w/2,ly,'stroke="#ff2d55" stroke-opacity=".5" stroke-width="0.08" stroke-dasharray="0.3 0.25"'):L(lx,ly-h/2,lx,ly+h/2,'stroke="#ff2d55" stroke-opacity=".5" stroke-width="0.08" stroke-dasharray="0.3 0.25"'))+R((x+lx)/2,(y+ly)/2,Math.abs(lx-x)+(lhz?w:0.3),Math.abs(ly-y)+(lhz?0.3:h),'fill="#ff2d55" fill-opacity=".07"')}
+    return o+(lhz?C(x-w/2,y,0.16,'fill="#3a3340" stroke="#ff2d55" stroke-width="0.06"')+C(x+w/2,y,0.16,'fill="#3a3340" stroke="#ff2d55" stroke-width="0.06"'):C(x,y-h/2,0.16,'fill="#3a3340" stroke="#ff2d55" stroke-width="0.06"'));
+  case 'FlowField':var fp=/p=([^;]+)/.exec(b.beat||''),pts=fp?fp[1].trim().split(/\s+/).map(function(q){q=q.split(',');return [x+ +q[0],y+ +q[1]]}):[[x,y]],fs='';
+    for(i=0;i<pts.length;i++)fs+=n2(pts[i][0])+','+n2(-pts[i][1])+' ';
+    return '<polyline points="'+fs+'" fill="none" stroke="#2dd4bf" stroke-opacity=".45" stroke-width="'+n2(w)+'" stroke-linejoin="round" stroke-linecap="round"/><polyline points="'+fs+'" fill="none" stroke="#e6fffb" stroke-width="0.1" stroke-dasharray="0.5 0.5" stroke-linejoin="round"/>';
+  case 'Dummy':return R(x,y+1,1.2,2,'fill="'+(s===1?'#d9b36a':s===2?'#8a6a3a':'#d83a3a')+'" stroke="#fff" stroke-width="0.08" rx="0.5"')+(d>0&&b.d!=null?L(x,y+0.1,x+d,y+0.1,'stroke="#ffd23b" stroke-width="0.08" stroke-dasharray="0.25 0.75"'):'');
+  case 'Pedestal':return L(x,y-1.6,x,y-0.5,'stroke="#8a5a2b" stroke-width="0.25"')+C(x,y,0.55,'fill="'+(['#4ade80','#f472b6','#facc15','#38bdf8'][s]||'#fff')+'" fill-opacity=".35" stroke="#fff" stroke-width="0.07"');
+  case 'Plate':return R(x,y,w,h,'fill="#15101c" stroke="#ffd23b" stroke-width="0.09"')+T(x,y,Math.min(0.9,w/Math.max(6,((b.beat||'').split('|')[2]||'').length)*1.5),((b.beat||'').split('|')[2]||'').replace(/&/g,'&amp;').replace(/</g,'&lt;'),'fill="#ffd23b"');
   default:return R(x,y,w,h,'fill="none" stroke="#fff" stroke-width="0.06"');}
 }
 function saw(x,y,r){var p='',k=10,i;for(i=0;i<k*2;i++){var a=i*Math.PI/k,rr=i%2?r:r*0.72;p+=n2(x+rr*Math.cos(a))+','+n2(-(y+rr*Math.sin(a)))+' '}return '<polygon points="'+p+'" fill="#cfd3dc" stroke="#e5383b" stroke-width="0.08"/>'+C(x,y,r*0.2,'fill="#e5383b"')}
