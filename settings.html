@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14121a">
+<title>SAKURA DASH · Настройки игры</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#14121a;--pan:#1e1b27;--pan2:#292534;--tx:#f1eef7;--mut:#9a94ab;--acc:#ff7eb3;--yel:#ffd23b;--ok:#34c26b;--bad:#e5383b}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+a{color:var(--acc)}button,input,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:rgba(20,18,26,.97);border-bottom:1px solid #322d40;padding:8px 12px;padding-top:calc(8px + env(safe-area-inset-top));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header b{color:var(--acc)}header .sp{flex:1}
+main{max-width:1100px;margin:0 auto;padding:10px 12px 120px}
+.card{background:var(--pan);border:1px solid #322d40;border-radius:12px;padding:12px 14px;margin:10px 0}
+h1{font-size:18px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px;color:var(--yel);letter-spacing:.03em}
+.mut{color:var(--mut)}.small{font-size:12.5px}
+.row{display:grid;grid-template-columns:1fr 150px 190px;gap:8px;align-items:center;padding:9px 0;border-top:1px solid #2a2635}
+.row:first-of-type{border-top:0}
+.row .k{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:var(--mut)}
+.row .d{font-size:12px;color:var(--mut)}
+.row.live .cur{color:var(--acc);font-weight:700}.row.dirty{background:rgba(255,210,59,.07)}.row.bad input{border-color:var(--bad)}
+.badge{display:inline-block;font-size:10.5px;padding:1px 6px;border-radius:6px;background:#3a3446;color:var(--mut);margin-left:4px;vertical-align:1px}
+.badge.on{background:#1f4a31;color:#9ff0bf}.badge.lv{background:#5a2140;color:#ffc2dc}
+input[type=text],input[type=number],input[type=password],select{width:100%;background:var(--pan2);border:1px solid #3d3750;border-radius:8px;padding:7px 9px}
+.btn{background:var(--pan2);border:1px solid #3d3750;border-radius:9px;padding:8px 14px;cursor:pointer;font-weight:700}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#1b1030}.btn:disabled{opacity:.45;cursor:default}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;padding:2px 0}
+#bar{position:fixed;left:0;right:0;bottom:0;background:rgba(30,27,39,.98);border-top:1px solid #3d3750;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;z-index:6}
+#bar .sp{flex:1}#msg{font-size:13px}
+#diff{white-space:pre-wrap;font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--pan2);border-radius:8px;padding:10px;max-height:40vh;overflow:auto}
+dialog{background:var(--pan);color:var(--tx);border:1px solid #3d3750;border-radius:12px;max-width:640px;width:calc(100% - 24px)}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+.ok{color:var(--ok)}.err{color:var(--bad)}
+@media(max-width:700px){.row{grid-template-columns:1fr 1fr}.row .what{grid-column:1/3}}
+</style>
+</head>
+<body>
+<header><a href="index.html">← АТЛАС</a><span>SAKURA DASH <b>НАСТРОЙКИ ИГРЫ</b></span><span class="sp"></span><span id="src" class="small mut"></span></header>
+<main>
+<div class="card"><h1>Настройки игры без пересборки</h1>
+<p class="small">Каждая строка = одно число или текст, которое игра читает при запуске из файла <code>config/game.json</code> на сайте игры. Сохранение пишет этот файл в репозиторий сайта; GitHub Pages обновляет его примерно за минуту, игроки получают новое значение при следующем запуске игры (без новой сборки). Пустое поле = значение по умолчанию из игры.
+<span class="badge on">в игре</span> = игра уже читает этот ключ, <span class="badge">ещё нет</span> = ключ записан в список, но код его пока не читает. <span class="badge lv">ЖИВОЕ</span> = в файле стоит значение, отличное от умолчания.</p>
+<p class="small mut" id="meta"></p></div>
+<div class="card" id="tok"><h2>Доступ на запись</h2>
+<p class="small">Чтобы сохранять, нужен GitHub-токен с правом записи в <code id="repo"></code> (fine-grained: Contents = Read and write). Токен хранится только в этом браузере (localStorage), никуда, кроме api.github.com, не отправляется и в атлас не попадает. Без токена страница только показывает значения.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" id="tokin" placeholder="github_pat_…" style="flex:1;min-width:220px"><button class="btn" id="toksave">Запомнить</button><button class="btn" id="tokdel">Забыть</button></div>
+<p class="small" id="tokst"></p></div>
+<div id="list"></div>
+</main>
+<div id="bar"><span id="msg" class="mut">Загрузка…</span><span class="sp"></span><button class="btn" id="reload">Обновить</button><button class="btn p" id="save" disabled>СОХРАНИТЬ…</button></div>
+<dialog id="dlg"><h2>Проверьте изменения</h2><div id="diff"></div><p class="small mut">Запишется в <span id="dpath"></span>. Игроки увидят это при следующем запуске игры (~1 мин на обновление сайта).</p>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="dno">Отмена</button><button class="btn p" id="dyes">Записать</button></div></dialog>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var REG=null,LIVE={},FILE=null,SHA=null,EDIT={},LAST='';
+var TK='sd_cfg_token';
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function tok(){try{return localStorage.getItem(TK)||''}catch(e){return ''}}
+function b64d(s){return decodeURIComponent(escape(atob(s.replace(/\s/g,''))))}
+function b64e(s){return btoa(unescape(encodeURIComponent(s)))}
+function api(path,opt){opt=opt||{};opt.headers=Object.assign({'Accept':'application/vnd.github+json','Authorization':'Bearer '+tok()},opt.headers||{});return fetch('https://api.github.com/repos/'+REG.repo+path,opt)}
+function str(v){return v==null?'':Array.isArray(v)?v.join(','):String(v)}
+function msg(t,c){var m=$('#msg');m.textContent=t;m.className=c||'mut'}
+
+function loadReg(){return fetch('data/settings.json?t='+Date.now()).then(function(r){if(!r.ok)throw new Error('data/settings.json '+r.status);return r.json()})}
+function loadLive(){
+  FILE=null;SHA=null;LIVE={};LAST='';
+  if(tok())return api('/contents/'+REG.path+'?ref='+REG.branch).then(function(r){
+    if(r.status===404)return null;if(!r.ok)throw new Error('GitHub '+r.status+(r.status===401?' (токен не подходит)':''));return r.json()}).then(function(j){
+    if(j){SHA=j.sha;FILE=JSON.parse(b64d(j.content));$('#src').textContent='файл из репозитория (GitHub API)'}else $('#src').textContent='файла ещё нет — первое сохранение его создаст';
+    return api('/commits?path='+REG.path+'&per_page=1').then(function(r){return r.ok?r.json():[]}).then(function(c){if(c&&c[0])LAST=c[0].commit.committer.date+' · '+c[0].commit.message.split('\n')[0]}).catch(function(){})});
+  return fetch(REG.live+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(r.status===404)return null;if(!r.ok)throw new Error('сайт '+r.status);return r.json()}).then(function(j){
+    FILE=j;$('#src').textContent=j?'файл с сайта игры (только чтение)':'файла на сайте ещё нет'}).catch(function(e){$('#src').textContent='файл с сайта не прочитан: '+e.message})}
+function afterLive(){LIVE=(FILE&&FILE.values)||{};EDIT={};render()}
+
+function valid(k,s){
+  if(s==='')return true;
+  if(k.type==='float'||k.type==='int'){var n=Number(s);if(!isFinite(n))return false;if(k.type==='int'&&Math.round(n)!==n)return false;if(k.min!=null&&n<k.min)return false;if(k.max!=null&&n>k.max)return false;return true}
+  if(k.type==='bool')return s==='true'||s==='false';
+  if(k.type==='list')return /^[A-Za-z0-9_]+(\s*,\s*[A-Za-z0-9_]+)*$/.test(s);
+  return s.length<=300}
+function cur(k){return k.key in EDIT?EDIT[k.key]:str(LIVE[k.key])}
+function isLive(k){var v=str(LIVE[k.key]);return v!==''&&v!==k.def}
+function render(){
+  var h='';
+  REG.groups.forEach(function(g){
+    var ks=REG.keys.filter(function(k){return k.group===g.key});if(!ks.length)return;
+    h+='<div class="card"><h2>'+esc(g.name.toUpperCase())+'</h2>';
+    ks.forEach(function(k){
+      var v=cur(k),inp;
+      var lim=k.min!=null?' min="'+k.min+'" max="'+k.max+'" step="'+(k.type==='int'?1:'any')+'"':'';
+      if(k.type==='bool')inp='<select data-k="'+k.key+'"><option value="">по умолчанию ('+esc(k.def)+')</option><option'+(v==='true'?' selected':'')+'>true</option><option'+(v==='false'?' selected':'')+'>false</option></select>';
+      else inp='<input data-k="'+k.key+'" type="'+(k.type==='float'||k.type==='int'?'number':'text')+'"'+lim+' value="'+esc(v)+'" placeholder="'+esc(k.def===''?'пусто':k.def)+'">';
+      var dirty=(k.key in EDIT)&&EDIT[k.key]!==str(LIVE[k.key]);
+      h+='<div class="row'+(isLive(k)?' live':'')+(dirty?' dirty':'')+(!valid(k,v)?' bad':'')+'"><div class="what"><div>'+esc(k.ru)+(k.wired?'<span class="badge on">в игре</span>':'<span class="badge">ещё нет</span>')+(isLive(k)?'<span class="badge lv">ЖИВОЕ</span>':'')+'</div><div class="k">'+esc(k.key)+' · '+esc(k.type)+(k.min!=null?' · '+k.min+'…'+k.max:'')+'</div></div>'+
+        '<div class="d">умолч.: <b>'+esc(k.def===''?'—':k.def)+'</b><br>сейчас: <span class="cur">'+esc(str(LIVE[k.key])===''?'умолч.':str(LIVE[k.key]))+'</span></div>'+
+        '<div>'+inp+'<button class="x" data-r="'+k.key+'">↺ по умолчанию</button></div></div>'});
+    h+='</div>'});
+  if(!REG.keys.length)h='<div class="card err">Список настроек пуст: в игре на HEAD ещё нет Assets/Resources/game_config.txt (задача t_admin не влита). Пересоберите атлас после слияния.</div>';
+  $('#list').innerHTML=h;
+  $('#meta').textContent='Список ключей: '+REG.keys.length+' (игра читает '+REG.keys.filter(function(k){return k.wired}).length+'), коммит игры '+REG.commit+', атлас собран '+REG.built+'. Файл: '+(FILE&&FILE.updated?'обновлён '+FILE.updated:'—')+(LAST?' · последний коммит '+LAST:'');
+  upd()}
+function changes(){var c=[];REG.keys.forEach(function(k){if(!(k.key in EDIT))return;var a=str(LIVE[k.key]),b=EDIT[k.key];if(a!==b)c.push([k,a,b])});return c}
+function upd(){
+  var c=changes(),bad=REG.keys.some(function(k){return !valid(k,cur(k))});
+  $('#save').disabled=!c.length||bad||!tok();
+  if(bad)msg('Есть значения вне границ (красная рамка)','err');else if(c.length)msg('Изменено: '+c.length+(tok()?'':' — для записи нужен токен'),'');else msg(tok()?'Без изменений':'Только просмотр (нет токена)','mut')}
+document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.k;if(!k)return;EDIT[k]=e.target.value.trim();var row=e.target.closest('.row'),kk=REG.keys.find(function(x){return x.key===k});row.classList.toggle('bad',!valid(kk,EDIT[k]));row.classList.toggle('dirty',EDIT[k]!==str(LIVE[k]));upd()});
+document.addEventListener('change',function(e){if(e.target.tagName==='SELECT')e.target.dispatchEvent(new Event('input',{bubbles:true}))});
+document.addEventListener('click',function(e){var r=e.target.dataset&&e.target.dataset.r;if(!r)return;EDIT[r]='';render()});
+
+function buildFile(){
+  var vals={};var old=(FILE&&FILE.values)||{};
+  Object.keys(old).forEach(function(k){if(!REG.keys.some(function(x){return x.key===k}))vals[k]=old[k]});   // keys the registry no longer lists stay
+  REG.keys.forEach(function(k){var s=cur(k);if(s===''||s===k.def)return;
+    vals[k.key]=k.type==='float'||k.type==='int'?Number(s):k.type==='bool'?s==='true':k.type==='list'?s.split(',').map(function(x){return x.trim().toUpperCase()}).filter(Boolean).join(','):s});
+  return {updated:new Date().toISOString().replace(/\.\d+Z$/,'Z'),note:(FILE&&FILE.note)||'t_admin live settings, edited from the Atlas «НАСТРОЙКИ» page. Keys: Assets/Resources/game_config.txt',values:vals}}
+$('#save').onclick=function(){
+  var c=changes();$('#diff').textContent=c.map(function(x){return x[0].key+'\n   '+(x[1]===''?'(умолч. '+(x[0].def||'—')+')':x[1])+'  →  '+(x[2]===''?'(умолч. '+(x[0].def||'—')+')':x[2])}).join('\n');
+  $('#dpath').textContent=REG.repo+' / '+REG.path;$('#dlg').showModal()};
+$('#dno').onclick=function(){$('#dlg').close()};
+$('#dyes').onclick=function(){
+  $('#dlg').close();msg('Записываю…','');
+  var f=buildFile(),c=changes();
+  var body={message:'config: '+c.map(function(x){return x[0].key+'='+(x[2]===''?'default':x[2])}).join(', ').slice(0,200),content:b64e(JSON.stringify(f,null,2)+'\n'),branch:REG.branch};
+  if(SHA)body.sha=SHA;
+  api('/contents/'+REG.path,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error((j&&j.message)||r.status);return j})}).then(function(j){
+    SHA=j.content.sha;FILE=f;afterLive();msg('Сохранено ✓ (коммит '+j.commit.sha.slice(0,7)+'). Сайт обновится примерно через минуту.','ok')}).catch(function(e){msg('Не сохранилось: '+e.message+(String(e.message).indexOf('sha')>=0?' — файл изменили с другого места, нажмите «Обновить»':''),'err')})};
+$('#reload').onclick=function(){msg('Загрузка…');loadLive().then(afterLive).catch(function(e){msg(e.message,'err')})};
+$('#toksave').onclick=function(){var v=$('#tokin').value.trim();if(!v)return;try{localStorage.setItem(TK,v)}catch(e){}$('#tokin').value='';tokState();$('#reload').onclick()};
+$('#tokdel').onclick=function(){try{localStorage.removeItem(TK)}catch(e){}tokState();$('#reload').onclick()};
+function tokState(){$('#tokst').innerHTML=tok()?'<span class="ok">Токен сохранён в этом браузере.</span>':'<span class="mut">Токена нет — только просмотр.</span>'}
+loadReg().then(function(r){REG=r;$('#repo').textContent=r.repo;tokState();return loadLive()}).then(afterLive).catch(function(e){msg('Ошибка: '+e.message,'err')});
+})();
+</script>
+</body>
+</html>

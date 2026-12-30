@@ -1,0 +1,43 @@
+{
+ "commit": "2d0fc7d",
+ "built": "31.12 02:43",
+ "groups": [
+  {
+   "key": "movement",
+   "name": "Движение"
+  },
+  {
+   "key": "assist",
+   "name": "Помощь при прыжках"
+  },
+  {
+   "key": "show",
+   "name": "Шоу и раунды"
+  },
+  {
+   "key": "killswitch",
+   "name": "Выключатели"
+  },
+  {
+   "key": "bots",
+   "name": "Боты"
+  },
+  {
+   "key": "hazards",
+   "name": "Ловушки"
+  },
+  {
+   "key": "audio",
+   "name": "Звук"
+  },
+  {
+   "key": "banner",
+   "name": "Объявление в меню"
+  }
+ ],
+ "repo": "amalsaidov/goober-dash-web",
+ "path": "config/game.json",
+ "branch": "main",
+ "live": "https://amalsaidov.github.io/goober-dash-web/config/game.json",
+ "keys": []
+}
