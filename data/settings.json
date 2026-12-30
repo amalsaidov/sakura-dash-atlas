@@ -1,6 +1,6 @@
 {
- "commit": "0705e2d",
- "built": "31.12 05:04",
+ "commit": "a097072",
+ "built": "31.12 05:23",
  "groups": [
   {
    "key": "movement",
@@ -160,6 +160,17 @@
    "wired": true,
    "ru": "Гравитация игрока × (боты и их маршруты не меняются; выше = прыжок ниже и быстрее)",
    "en": "Player gravity × (bots + their routes unchanged; higher = lower, snappier jump)"
+  },
+  {
+   "key": "move.carry_jump",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "movement",
+   "wired": true,
+   "ru": "Прыжок с движущейся платформы / ленты сохраняет её скорость (0 = старое: скорость носителя теряется)",
+   "en": "A jump off a moving plank / belt keeps its speed (0 = old: the carrier speed is lost)"
   },
   {
    "key": "walljump.kick_x",
