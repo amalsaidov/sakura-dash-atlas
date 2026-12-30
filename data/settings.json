@@ -1,6 +1,6 @@
 {
- "commit": "d6bf3b0",
- "built": "31.12 04:30",
+ "commit": "5c71e6d",
+ "built": "31.12 04:53",
  "groups": [
   {
    "key": "movement",
@@ -109,7 +109,7 @@
   {
    "key": "jump.buffer",
    "type": "float",
-   "def": "0.12",
+   "def": "0.15",
    "min": 0.0,
    "max": 0.3,
    "group": "movement",
@@ -164,7 +164,7 @@
   {
    "key": "assist.ledge_reach",
    "type": "float",
-   "def": "0.28",
+   "def": "0.40",
    "min": 0.0,
    "max": 0.6,
    "group": "assist",
@@ -173,9 +173,20 @@
    "en": "Ledge assist reach past the edge, u"
   },
   {
+   "key": "assist.ledge_up",
+   "type": "float",
+   "def": "0.45",
+   "min": 0.0,
+   "max": 0.8,
+   "group": "assist",
+   "wired": true,
+   "ru": "Помощь на краю: насколько ниже края ноги ещё ставит на платформу, u",
+   "en": "Ledge assist: how far below the edge top the feet may be and still get put on it, u"
+  },
+  {
    "key": "assist.corner_max",
    "type": "float",
-   "def": "0.28",
+   "def": "0.35",
    "min": 0.0,
    "max": 0.6,
    "group": "assist",
@@ -391,6 +402,17 @@
    "wired": true,
    "ru": "Светлая обводка своего героя (свой герой всегда рисуется поверх ботов)",
    "en": "Light outline around your own hero (your hero always draws above the bots)"
+  },
+  {
+   "key": "race.death_icon",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "race",
+   "wired": true,
+   "ru": "Причина смерти: значок над героем после возрождения (пропасть / шипы / пила / лава / пресс / лазер…) + мигающая рамка вокруг убившей ловушки",
+   "en": "Death cause: a badge next to your hero after a respawn (pit / spikes / saw / lava / press / laser…) + a blinking frame around the trap that killed you"
   },
   {
    "key": "race.tag_field",
