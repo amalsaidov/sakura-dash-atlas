@@ -1,6 +1,6 @@
 {
- "commit": "99fc2d3",
- "built": "31.12 03:37",
+ "commit": "d6bf3b0",
+ "built": "31.12 04:30",
  "groups": [
   {
    "key": "movement",
@@ -217,6 +217,17 @@
    "en": "Racers at the start of a show (32 → 16 → 8 → 4 → final; 16 = one round less). Solo show and friends rooms (the host decides there)"
   },
   {
+   "key": "start.cascade",
+   "type": "float",
+   "def": "0.3",
+   "min": 0.0,
+   "max": 1.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Старт каскадом: пауза между открытием настилов снизу вверх, с (0 = все разом на GO)",
+   "en": "Cascade start: delay between start decks opening bottom-up, s (0 = all at GO)"
+  },
+  {
    "key": "show.r1_maps",
    "type": "list",
    "def": "M,C,R",
@@ -325,6 +336,116 @@
    "wired": true,
    "ru": "Объявление в меню (английский). Пусто = нет",
    "en": "Menu announcement (English). Empty = none"
+  },
+  {
+   "key": "race.ghost_field",
+   "type": "int",
+   "def": "16",
+   "min": 2.0,
+   "max": 33.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Боты проходят сквозь игрока в забеге, если бегунов не меньше N (16 = раунды на 32 и 16; 2 = всегда; 33 = никогда, как раньше). Толкает только рывок / удар",
+   "en": "Bots pass through the player in a race of at least N racers (16 = the 32 and 16 rounds; 2 = always; 33 = never, the old bodies). Only a dash / attack pushes"
+  },
+  {
+   "key": "race.bot_dash_v",
+   "type": "float",
+   "def": "8",
+   "min": 4.0,
+   "max": 22.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Рывок бота в игрока (обычный забег): скорость сноса, u/s (8 ≈ 2.4 u; раньше 12–22 ≈ 7–12 u)",
+   "en": "A bot dashing into the player (regular race): knock speed, u/s (8 ≈ 2.4 u; was 12–22 ≈ 7–12 u)"
+  },
+  {
+   "key": "race.bot_dash_guard",
+   "type": "float",
+   "def": "2",
+   "min": 0.5,
+   "max": 5.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Защита игрока после рывка бота, с (раньше 1.2)",
+   "en": "Player guard after a bot dash shove, s (was 1.2)"
+  },
+  {
+   "key": "race.bot_dim",
+   "type": "float",
+   "def": "0.7",
+   "min": 0.2,
+   "max": 1.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Боты бледнее (прозрачность × N), пока проходят сквозь игрока (забег от race.ghost_field бегунов); 1 = как раньше",
+   "en": "Bots fainter (alpha × N) while they pass through the player (race of race.ghost_field+ racers); 1 = old look"
+  },
+  {
+   "key": "race.me_outline",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "bots",
+   "wired": true,
+   "ru": "Светлая обводка своего героя (свой герой всегда рисуется поверх ботов)",
+   "en": "Light outline around your own hero (your hero always draws above the bots)"
+  },
+  {
+   "key": "race.tag_field",
+   "type": "int",
+   "def": "16",
+   "min": 2.0,
+   "max": 33.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Ники ботов: в забеге от N бегунов видны только у первой тройки (режим «Все»; друзья в комнате всегда с ником; 33 = все ники, как раньше)",
+   "en": "Bot nicknames: in a race of N+ racers only the top 3 show (setting «All»; friends in a room always keep theirs; 33 = every name, the old way)"
+  },
+  {
+   "key": "race.me_tag",
+   "type": "float",
+   "def": "1.6",
+   "min": 1.0,
+   "max": 2.5,
+   "group": "bots",
+   "wired": true,
+   "ru": "Размер своей метки «ТЫ» × N (на тёмной плашке + золотая стрелка к голове)",
+   "en": "Size of your own «YOU» tag × N (on a dark plate + a gold arrow to the head)"
+  },
+  {
+   "key": "race.attack",
+   "type": "bool",
+   "def": "false",
+   "min": null,
+   "max": null,
+   "group": "race",
+   "wired": true,
+   "ru": "Кнопка УДАР и предметы в обычных гонках (0 = только финалы / ринг / тренировка)",
+   "en": "ATTACK button + items in regular races (0 = finals / ring / training only)"
+  },
+  {
+   "key": "lobby.all_maps",
+   "type": "bool",
+   "def": "false",
+   "min": null,
+   "max": null,
+   "group": "show",
+   "wired": true,
+   "ru": "Кнопка «ВСЕ КАРТЫ» (тестовое меню) в верхней панели лобби. Выкл. = только в «Все режимы» и ?allmaps=1",
+   "en": "ALL MAPS (test menu) chip in the lobby top bar. Off = only in ALL MODES and ?allmaps=1"
+  },
+  {
+   "key": "hud.place_hold",
+   "type": "float",
+   "def": "1.0",
+   "min": 0.25,
+   "max": 3.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Бейдж места: новое место показывается, если держится столько секунд",
+   "en": "Place badge: a new place shows once it held this long, s"
   }
  ]
 }
