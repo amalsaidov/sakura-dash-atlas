@@ -1,6 +1,6 @@
 {
- "commit": "5c71e6d",
- "built": "31.12 04:53",
+ "commit": "0705e2d",
+ "built": "31.12 05:04",
  "groups": [
   {
    "key": "movement",
@@ -140,6 +140,17 @@
    "en": "Short hop: release takes effect after this much rise, s (a phone tap is ~0.05 s)"
   },
   {
+   "key": "jump.coyote_vy",
+   "type": "float",
+   "def": "8",
+   "min": 0.0,
+   "max": 16.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "«Койот» после подброса: до этой скорости вверх, u/s, прыжок с края ещё даётся (4 = как было до 12-31)",
+   "en": "Coyote after a bump: up to this upward speed, u/s, the ledge jump is still given (4 = before 12-31)"
+  },
+  {
    "key": "move.gravity_mul",
    "type": "float",
    "def": "1",
@@ -160,6 +171,83 @@
    "wired": true,
    "ru": "Отскок от стены по горизонтали, u/s (только игрок)",
    "en": "Wall-jump horizontal kick, u/s (player only)"
+  },
+  {
+   "key": "walljump.kick_vy",
+   "type": "float",
+   "def": "1.12",
+   "min": 0.8,
+   "max": 1.5,
+   "group": "movement",
+   "wired": true,
+   "ru": "Отскок от стены вверх: скорость = сила прыжка × N (только игрок)",
+   "en": "Wall-jump upward speed = jump force × N (player only)"
+  },
+  {
+   "key": "walljump.kick_lock",
+   "type": "float",
+   "def": "0.1",
+   "min": 0.0,
+   "max": 0.3,
+   "group": "movement",
+   "wired": true,
+   "ru": "После отскока управление заблокировано, с (меньше = быстрее вернуться к той же стене)",
+   "en": "Input lock after a wall jump, s (lower = back to the same wall sooner)"
+  },
+  {
+   "key": "walljump.slide_speed",
+   "type": "float",
+   "def": "2.5",
+   "min": 0.5,
+   "max": 6.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Скольжение по стене: макс. скорость падения, u/s (стена-«липучка» отдельно)",
+   "en": "Wall slide: max fall speed, u/s (grip walls have their own)"
+  },
+  {
+   "key": "move.air_carry",
+   "type": "float",
+   "def": "1.12",
+   "min": 1.0,
+   "max": 1.4,
+   "group": "movement",
+   "wired": true,
+   "ru": "Скорость в воздухе × от скорости бега (дальность прыжка, не высота)",
+   "en": "Air speed × run speed (jump distance, not height)"
+  },
+  {
+   "key": "dash.air_vy_keep",
+   "type": "float",
+   "def": "0.5",
+   "min": 0.0,
+   "max": 1.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Рывок в воздухе при ПАДЕНИИ: сколько вертикальной скорости остаётся (0.5 = падение смягчается, помогает перелетать ямы)",
+   "en": "Air dash while FALLING keeps this share of the vertical speed (0.5 = the fall is softened, helps across gaps)"
+  },
+  {
+   "key": "dash.air_rise_keep",
+   "type": "float",
+   "def": "1",
+   "min": 0.0,
+   "max": 1.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Рывок в воздухе при ПОДЪЁМЕ: сколько вертикальной скорости остаётся (1 = прыжок не режется; было 0.5 = подъём вдвое ниже)",
+   "en": "Air dash while RISING keeps this share of the vertical speed (1 = the jump is not cut; was 0.5 = the rise halved)"
+  },
+  {
+   "key": "jump.super_vy",
+   "type": "float",
+   "def": "1.15",
+   "min": 1.0,
+   "max": 1.4,
+   "group": "movement",
+   "wired": true,
+   "ru": "Суперпрыжок (рывок + прыжок): скорость вверх = сила прыжка × N (≈4.8 u при 1.15)",
+   "en": "Super jump (dash + jump): upward speed = jump force × N (≈4.8 u at 1.15)"
   },
   {
    "key": "assist.ledge_reach",
@@ -314,6 +402,17 @@
    "wired": false,
    "ru": "Множитель скорости ловушек (пока не читается)",
    "en": "Hazard timing multiplier (not read yet)"
+  },
+  {
+   "key": "hazard.oni_grace",
+   "type": "float",
+   "def": "0.3",
+   "min": 0.1,
+   "max": 0.6,
+   "group": "hazards",
+   "wired": true,
+   "ru": "Кукла «замри»: сколько секунд после поворота движение ещё не считается (было 0.15)",
+   "en": "Red-light doll: seconds after she turns before moving counts (was 0.15)"
   },
   {
    "key": "audio.music_mul",
