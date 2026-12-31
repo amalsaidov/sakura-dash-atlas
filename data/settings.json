@@ -1,6 +1,6 @@
 {
- "commit": "9eb5c3c",
- "built": "31.12 11:41",
+ "commit": "ff94692",
+ "built": "31.12 12:28",
  "groups": [
   {
    "key": "movement",
@@ -602,6 +602,17 @@
    "en": "Bots fainter (alpha × N) while they pass through the player (race of race.ghost_field+ racers); 1 = old look"
   },
   {
+   "key": "race.you_ring",
+   "type": "float",
+   "def": "1",
+   "min": 0.0,
+   "max": 2.0,
+   "group": "race",
+   "wired": true,
+   "ru": "Золотое кольцо под ногами игрока: размер × N (1 = большое, вариант А4; 0 = старое маленькое кольцо)",
+   "en": "Gold ring under the player's feet: size × N (1 = big, variant A4; 0 = the old small ring)"
+  },
+  {
    "key": "race.ghost_crumble",
    "type": "bool",
    "def": "true",
@@ -721,6 +732,17 @@
    "wired": true,
    "ru": "Маркеры дистанции на трассе: флажок «50%» на половине пути и «ПОСЛЕДНИЙ РЫВОК» перед финишем (по маршруту ботов)",
    "en": "Distance markers on the track: a «50%» flag half way and a «FINAL STRETCH» flag before the finish (along the bots route)"
+  },
+  {
+   "key": "race.fin_arrow",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "race",
+   "wired": true,
+   "ru": "Стрелка к финишу на краю экрана с метрами («ФИНИШ 140 м»), когда финиш за кадром",
+   "en": "Edge arrow to the finish with metres («FINISH 140 m») while the finish is off screen"
   },
   {
    "key": "cam.edge_peek",
