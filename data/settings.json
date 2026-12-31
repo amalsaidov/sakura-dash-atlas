@@ -1,6 +1,6 @@
 {
- "commit": "4308e0b",
- "built": "31.12 18:57",
+ "commit": "dda1ef8",
+ "built": "31.12 19:47",
  "groups": [
   {
    "key": "movement",
@@ -215,6 +215,17 @@
    "wired": true,
    "ru": "Скольжение по стене: макс. скорость падения, u/s (стена-«липучка» отдельно)",
    "en": "Wall slide: max fall speed, u/s (grip walls have their own)"
+  },
+  {
+   "key": "walljump.slide_hold",
+   "type": "float",
+   "def": "0.75",
+   "min": 0.0,
+   "max": 3.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Скольжение по стене: сколько секунд медленно, потом обычное падение (0 = всегда медленно, как раньше)",
+   "en": "Wall slide: seconds of slow glide, then a normal fall (0 = always slow, old)"
   },
   {
    "key": "move.air_carry",
