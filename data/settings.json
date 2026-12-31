@@ -1,6 +1,6 @@
 {
- "commit": "14fa9a2",
- "built": "31.12 06:38",
+ "commit": "451d9d2",
+ "built": "31.12 07:02",
  "groups": [
   {
    "key": "movement",
@@ -367,8 +367,19 @@
    "max": null,
    "group": "killswitch",
    "wired": true,
-   "ru": "Выключенные финалы (0 лава, 1 пилы, 2 шпиль, 3 бит, 4 цепь, 5 сбрось)",
-   "en": "Disabled finals (0 lava, 1 saws, 2 spire, 3 beat, 4 chain, 5 knock-off)"
+   "ru": "Выключенные финалы (0 лава, 1 пилы, 2 шпиль, 3 бит, 4 цепь, 5 сбрось, 7 царь горы)",
+   "en": "Disabled finals (0 lava, 1 saws, 2 spire, 3 beat, 4 chain, 5 knock-off, 7 king of the hill)"
+  },
+  {
+   "key": "finals.hill_show",
+   "type": "bool",
+   "def": "false",
+   "min": null,
+   "max": null,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «Царь горы» (золотая зона переезжает, кто дольше в ней — побеждает) в ротации финалов шоу",
+   "en": "Final «King of the hill» (a gold zone moves, most seconds in it wins) in the show's final rotation"
   },
   {
    "key": "room.max_players",
