@@ -1,6 +1,6 @@
 {
- "commit": "3d71910",
- "built": "31.12 09:58",
+ "commit": "217af85",
+ "built": "31.12 10:08",
  "groups": [
   {
    "key": "movement",
@@ -391,6 +391,17 @@
    "wired": true,
    "ru": "Финал «Кольца» (пролетай сквозь кольца над храмом, золотое +3, больше всех очков — побеждает) в ротации финалов шоу",
    "en": "Final «Hoops» (jump through hoops over the temple, gold = +3, most points wins) in the show's final rotation"
+  },
+  {
+   "key": "finals.lava_hold",
+   "type": "float",
+   "def": "12",
+   "min": 0.0,
+   "max": 60.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лава»: сколько секунд лава стоит под вершиной (драка за верх), потом заливает её — остаётся один",
+   "en": "Lava final: seconds the lava waits under the summit (shove fight), then floods it — one survivor left"
   },
   {
    "key": "room.max_players",
