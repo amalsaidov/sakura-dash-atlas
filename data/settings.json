@@ -1,6 +1,6 @@
 {
- "commit": "ef876eb7",
- "built": "31.12 20:15",
+ "commit": "cb369b65",
+ "built": "31.12 20:33",
  "groups": [
   {
    "key": "movement",
@@ -721,6 +721,17 @@
    "wired": true,
    "ru": "Золотое кольцо под ногами игрока: размер × N (1 = большое, вариант А4; 0 = старое маленькое кольцо)",
    "en": "Gold ring under the player's feet: size × N (1 = big, variant A4; 0 = the old small ring)"
+  },
+  {
+   "key": "race.trail",
+   "type": "float",
+   "def": "0.6",
+   "min": 0.0,
+   "max": 1.5,
+   "group": "race",
+   "wired": true,
+   "ru": "Шлейф за своим героем в прыжке / рывке: длина хвоста, с (0 = выкл)",
+   "en": "Ribbon trail behind your hero in jumps / dashes: tail length, s (0 = off)"
   },
   {
    "key": "race.ghost_crumble",
