@@ -1,6 +1,6 @@
 {
- "commit": "451d9d2",
- "built": "31.12 07:02",
+ "commit": "b9fe9d2",
+ "built": "31.12 09:02",
  "groups": [
   {
    "key": "movement",
@@ -437,6 +437,39 @@
    "en": "Red-light doll: seconds after she turns before moving counts (was 0.15)"
   },
   {
+   "key": "hazard.knock_guard",
+   "type": "float",
+   "def": "0.6",
+   "min": 0.0,
+   "max": 2.0,
+   "group": "hazards",
+   "wired": true,
+   "ru": "После удара ловушки (маятник, поршень, салют, шлагбаум): сколько секунд следующая ловушка не может отбросить снова (0 = как было)",
+   "en": "After a hazard knock (pendulum, pusher, fireworks, boom): seconds before another hazard can knock you again (0 = old)"
+  },
+  {
+   "key": "seesaw.slam_vy",
+   "type": "float",
+   "def": "4.5",
+   "min": 1.0,
+   "max": 12.0,
+   "group": "hazards",
+   "wired": true,
+   "ru": "Качели: скорость приземления на край, которая подбрасывает другой край (было 9 = только жёсткое падение)",
+   "en": "Seesaw: landing speed on an end that catapults the other end (was 9 = hard falls only)"
+  },
+  {
+   "key": "seesaw.crowd_cap",
+   "type": "float",
+   "def": "2",
+   "min": 1.0,
+   "max": 8.0,
+   "group": "hazards",
+   "wired": true,
+   "ru": "Качели: толпа на одном краю весит не больше N игроков",
+   "en": "Seesaw: a crowd on one end weighs at most N racers"
+  },
+  {
    "key": "audio.music_mul",
    "type": "float",
    "def": "1",
@@ -503,6 +536,17 @@
    "en": "Player guard after a bot dash shove, s (was 1.2)"
   },
   {
+   "key": "race.auto_cp",
+   "type": "float",
+   "def": "6",
+   "min": 0.0,
+   "max": 30.0,
+   "group": "race",
+   "wired": true,
+   "ru": "Тихий чекпоинт в забеге: стоишь на безопасном полу на N с маршрута дальше своего флага — возрождаешься тут (0 = только флаги, как раньше)",
+   "en": "Silent race checkpoint: standing on safe ground N route-seconds past your last flag makes it your respawn spot (0 = flags only, the old rule)"
+  },
+  {
    "key": "race.bot_dim",
    "type": "float",
    "def": "0.7",
@@ -512,6 +556,17 @@
    "wired": true,
    "ru": "Боты бледнее (прозрачность × N), пока проходят сквозь игрока (забег от race.ghost_field бегунов); 1 = как раньше",
    "en": "Bots fainter (alpha × N) while they pass through the player (race of race.ghost_field+ racers); 1 = old look"
+  },
+  {
+   "key": "race.ghost_crumble",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "bots",
+   "wired": true,
+   "ru": "Пока боты проходят сквозь игрока (забег от race.ghost_field бегунов), их вес не ломает крошащиеся мостики — толпа не обрушит пол под тобой; 0 = как раньше",
+   "en": "While bots pass through the player (race of race.ghost_field+ racers) their weight does not crack crumble planks — the crowd cannot drop the floor under you; 0 = old"
   },
   {
    "key": "race.me_outline",
@@ -534,6 +589,17 @@
    "wired": true,
    "ru": "Причина смерти: значок над героем после возрождения (пропасть / шипы / пила / лава / пресс / лазер…) + мигающая рамка вокруг убившей ловушки",
    "en": "Death cause: a badge next to your hero after a respawn (pit / spikes / saw / lava / press / laser…) + a blinking frame around the trap that killed you"
+  },
+  {
+   "key": "race.cp_flash",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "race",
+   "wired": true,
+   "ru": "Чекпоинт: заметная вспышка, когда ты его взял (столб света + кольцо + искры + флажок подпрыгивает)",
+   "en": "Checkpoint: a big flash when you reach it (light pillar + ring + sparks + the pennant pops)"
   },
   {
    "key": "race.tag_field",
@@ -589,6 +655,39 @@
    "wired": true,
    "ru": "Бейдж места: новое место показывается, если держится столько секунд",
    "en": "Place badge: a new place shows once it held this long, s"
+  },
+  {
+   "key": "bonus.wings_s",
+   "type": "float",
+   "def": "6",
+   "min": 2.0,
+   "max": 15.0,
+   "group": "race",
+   "wired": true,
+   "ru": "Ящик-сюрприз, бонус КРЫЛЬЯ: сколько секунд даётся прыжок в воздухе (один в каждом прыжке)",
+   "en": "Surprise box WINGS bonus: seconds of the air jump (one per airtime)"
+  },
+  {
+   "key": "race.dist_marks",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "race",
+   "wired": true,
+   "ru": "Маркеры дистанции на трассе: флажок «50%» на половине пути и «ПОСЛЕДНИЙ РЫВОК» перед финишем (по маршруту ботов)",
+   "en": "Distance markers on the track: a «50%» flag half way and a «FINAL STRETCH» flag before the finish (along the bots route)"
+  },
+  {
+   "key": "cam.edge_peek",
+   "type": "float",
+   "def": "6",
+   "min": 0.0,
+   "max": 8.0,
+   "group": "race",
+   "wired": true,
+   "ru": "Камера у края обрыва: насколько опускается вид, чтобы было видно, куда падаешь (0 = выкл), u",
+   "en": "Camera at a drop edge: how far the view lowers so you see where you land (0 = off), u"
   }
  ]
 }
