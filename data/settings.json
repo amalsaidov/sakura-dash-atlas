@@ -1,6 +1,6 @@
 {
- "commit": "5ae46d4",
- "built": "31.12 14:24",
+ "commit": "cf17bde",
+ "built": "31.12 15:58",
  "groups": [
   {
    "key": "movement",
@@ -593,13 +593,13 @@
   {
    "key": "race.bot_dim",
    "type": "float",
-   "def": "0.7",
+   "def": "0.88",
    "min": 0.2,
    "max": 1.0,
    "group": "bots",
    "wired": true,
-   "ru": "Боты бледнее (прозрачность × N), пока проходят сквозь игрока (забег от race.ghost_field бегунов); 1 = как раньше",
-   "en": "Bots fainter (alpha × N) while they pass through the player (race of race.ghost_field+ racers); 1 = old look"
+   "ru": "Боты бледнее (прозрачность × N), пока проходят сквозь игрока (забег от race.ghost_field бегунов); было 0.7; 1 = непрозрачные",
+   "en": "Bots fainter (alpha × N) while they pass through the player (race of race.ghost_field+ racers); was 0.7; 1 = opaque"
   },
   {
    "key": "race.you_ring",
@@ -677,6 +677,17 @@
    "wired": true,
    "ru": "Спокойный экран: 0 = старый вид, 1 = тихий фон, 2 = чужие тише (бледнее, ники только у 3 ближних + лидера, без их пыли), 3 = чистый экран (без подсказок и ленты финиша, без «0» монет), 4 = всё вместе",
    "en": "Calm screen: 0 = old look, 1 = quiet backdrop, 2 = others quieter (fainter, names only on the 3 nearest + leader, no dust), 3 = clean screen (no hints / finish feed / «0» coin chip), 4 = all"
+  },
+  {
+   "key": "race.calm_alpha",
+   "type": "float",
+   "def": "0.88",
+   "min": 0.3,
+   "max": 1.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Спокойный экран Г2: прозрачность соперников (1 = непрозрачные; было 0.8, раньше 0.55)",
+   "en": "Calm screen Г2: rivals' alpha (1 = opaque; was 0.8, before 0.55)"
   },
   {
    "key": "race.me_tag",
