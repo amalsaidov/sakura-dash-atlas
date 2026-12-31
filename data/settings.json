@@ -1,6 +1,6 @@
 {
- "commit": "217af85",
- "built": "31.12 10:08",
+ "commit": "9eb5c3c",
+ "built": "31.12 11:41",
  "groups": [
   {
    "key": "movement",
@@ -435,6 +435,28 @@
    "wired": true,
    "ru": "Смесь ботов: 5 весов через запятую AFK,Новичок,Обычный,Про,Быстрый (напр. 0,10,40,30,20). Пусто = таблица bots.json по сложности",
    "en": "Bot mix: 5 comma weights AFK,Noob,Normal,Pro,Speedy (e.g. 0,10,40,30,20). Empty = bots.json table per difficulty"
+  },
+  {
+   "key": "bots.easy_normal",
+   "type": "float",
+   "def": "0.26",
+   "min": 0.0,
+   "max": 1.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Новичковое шоу (Easy): доля ботов на уровне «Обычный» (0.26 ≈ 8 из 31), чтобы новичок не бежал один; 0 = все Easy, как раньше",
+   "en": "Rookie show (Easy): share of bots on Normal (0.26 ≈ 8 of 31) so the rookie is not alone in front; 0 = all Easy, the old field"
+  },
+  {
+   "key": "bots.easy_hard",
+   "type": "float",
+   "def": "0.13",
+   "min": 0.0,
+   "max": 1.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Новичковое шоу (Easy): доля ботов на уровне «Сложный» (0.13 ≈ 4 из 31); 0 = нет",
+   "en": "Rookie show (Easy): share of bots on Hard (0.13 ≈ 4 of 31); 0 = none"
   },
   {
    "key": "hazard.time_mul",
