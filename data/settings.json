@@ -1,6 +1,6 @@
 {
- "commit": "15242a5",
- "built": "31.12 17:35",
+ "commit": "bfc339b",
+ "built": "31.12 17:57",
  "groups": [
   {
    "key": "movement",
@@ -402,6 +402,105 @@
    "wired": true,
    "ru": "Финал «лава»: сколько секунд лава стоит под вершиной (драка за верх), потом заливает её — остаётся один",
    "en": "Lava final: seconds the lava waits under the summit (shove fight), then floods it — one survivor left"
+  },
+  {
+   "key": "finals.time_lava",
+   "type": "float",
+   "def": "75",
+   "min": 30.0,
+   "max": 180.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лава»: таймер, с (кто выше всех к концу — побеждает)",
+   "en": "Lava final: timer, s (highest at the end wins)"
+  },
+  {
+   "key": "finals.time_saw",
+   "type": "float",
+   "def": "90",
+   "min": 30.0,
+   "max": 180.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «пилы»: таймер, с",
+   "en": "Saw final: timer, s"
+  },
+  {
+   "key": "finals.time_beat",
+   "type": "float",
+   "def": "80",
+   "min": 30.0,
+   "max": 180.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «ритм-пол»: таймер, с (к концу выше ярус — побеждает)",
+   "en": "Beat floor final: timer, s (higher tier at the end wins)"
+  },
+  {
+   "key": "finals.time_knock",
+   "type": "float",
+   "def": "90",
+   "min": 30.0,
+   "max": 180.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «сбрось»: таймер, с (к концу больше жизней / меньше % — побеждает)",
+   "en": "Knock-off final: timer, s (more lives / less % at the end wins)"
+  },
+  {
+   "key": "finals.time_score",
+   "type": "float",
+   "def": "60",
+   "min": 30.0,
+   "max": 180.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финалы на очки (корона, царь горы, кольца): таймер, с",
+   "en": "Score finals (crown, king of the hill, hoops): timer, s"
+  },
+  {
+   "key": "finals.saw_ramp",
+   "type": "float",
+   "def": "30",
+   "min": 5.0,
+   "max": 120.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «пилы»: за сколько секунд пилы ускоряются на +1 (×1 → ×2.4); больше = медленнее разгон",
+   "en": "Saw final: seconds per +1 saw speed (×1 → ×2.4); more = slower ramp"
+  },
+  {
+   "key": "finals.saw_bot_miss",
+   "type": "float",
+   "def": "1",
+   "min": 0.0,
+   "max": 3.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «пилы»: множитель шанса бота «прозевать» пилу (1 = как было, 0.5 = боты живут дольше)",
+   "en": "Saw final: × on a bot's chance to miss a saw (1 = as before, 0.5 = bots last longer)"
+  },
+  {
+   "key": "finals.knock_super",
+   "type": "float",
+   "def": "60",
+   "min": 10.0,
+   "max": 180.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «сбрось»: с какой секунды СУПЕР-ФИНАЛ (все удары ×1.5)",
+   "en": "Knock-off final: second the SUPER FINAL starts (all hits ×1.5)"
+  },
+  {
+   "key": "finals.chain_full",
+   "type": "bool",
+   "def": "false",
+   "min": null,
+   "max": null,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «цепь»: последний дуэт всё равно должен долезть до ворот (выкл. = побеждает сразу, когда второй дуэт утонул, ~17 с)",
+   "en": "Chain final: the last duo still has to climb to the gate (off = it wins the moment the other duo drowns, ~17 s)"
   },
   {
    "key": "room.max_players",
