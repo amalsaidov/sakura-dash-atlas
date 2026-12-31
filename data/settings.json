@@ -1,6 +1,6 @@
 {
- "commit": "8be556a",
- "built": "31.12 09:44",
+ "commit": "3d71910",
+ "built": "31.12 09:58",
  "groups": [
   {
    "key": "movement",
@@ -367,8 +367,8 @@
    "max": null,
    "group": "killswitch",
    "wired": true,
-   "ru": "Выключенные финалы (0 лава, 1 пилы, 2 шпиль, 3 бит, 4 цепь, 5 сбрось, 7 царь горы)",
-   "en": "Disabled finals (0 lava, 1 saws, 2 spire, 3 beat, 4 chain, 5 knock-off, 7 king of the hill)"
+   "ru": "Выключенные финалы (0 лава, 1 пилы, 2 шпиль, 3 бит, 4 цепь, 5 сбрось, 7 царь горы, 8 кольца)",
+   "en": "Disabled finals (0 lava, 1 saws, 2 spire, 3 beat, 4 chain, 5 knock-off, 7 king of the hill, 8 hoops)"
   },
   {
    "key": "finals.hill_show",
@@ -380,6 +380,17 @@
    "wired": true,
    "ru": "Финал «Царь горы» (золотая зона переезжает, кто дольше в ней — побеждает) в ротации финалов шоу",
    "en": "Final «King of the hill» (a gold zone moves, most seconds in it wins) in the show's final rotation"
+  },
+  {
+   "key": "finals.hoops_show",
+   "type": "bool",
+   "def": "false",
+   "min": null,
+   "max": null,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «Кольца» (пролетай сквозь кольца над храмом, золотое +3, больше всех очков — побеждает) в ротации финалов шоу",
+   "en": "Final «Hoops» (jump through hoops over the temple, gold = +3, most points wins) in the show's final rotation"
   },
   {
    "key": "room.max_players",
@@ -688,6 +699,17 @@
    "wired": true,
    "ru": "Камера у края обрыва: насколько опускается вид, чтобы было видно, куда падаешь (0 = выкл), u",
    "en": "Camera at a drop edge: how far the view lowers so you see where you land (0 = off), u"
+  },
+  {
+   "key": "race.route_coins",
+   "type": "int",
+   "def": "4",
+   "min": 0.0,
+   "max": 5.0,
+   "group": "race",
+   "wired": true,
+   "ru": "Монеты на маршруте забега: сколько прыжков пути получают дугу из 3 монет (подсказывает, куда прыгать; 0 = выкл, как раньше)",
+   "en": "Race route coins: how many route jumps get an arc of 3 coins (shows where to jump; 0 = off, the old game)"
   }
  ]
 }
