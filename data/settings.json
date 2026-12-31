@@ -1,6 +1,6 @@
 {
- "commit": "cb369b65",
- "built": "31.12 20:33",
+ "commit": "84ebb528",
+ "built": "31.12 21:07",
  "groups": [
   {
    "key": "movement",
@@ -688,6 +688,72 @@
    "wired": true,
    "ru": "Защита игрока после рывка бота, с (раньше 1.2)",
    "en": "Player guard after a bot dash shove, s (was 1.2)"
+  },
+  {
+   "key": "race.body_push",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "bots",
+   "wired": true,
+   "ru": "Мягкое толкание тел: идёшь в стоящего — он едет перед тобой (оба на race.push_walk скорости), рывок — отлетает; 0 = как раньше",
+   "en": "Soft body push: walk into a standing racer and he slides ahead of you (both at race.push_walk speed), a dash knocks him away; 0 = old"
+  },
+  {
+   "key": "race.push_walk",
+   "type": "float",
+   "def": "0.55",
+   "min": 0.1,
+   "max": 1.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Толкая стоящего, вы оба движетесь с этой долей твоей скорости бега",
+   "en": "Pushing a standing racer, you both move at this share of your run speed"
+  },
+  {
+   "key": "race.push_dash",
+   "type": "float",
+   "def": "1.25",
+   "min": 0.5,
+   "max": 2.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Твой рывок в соперника: сила сноса × N",
+   "en": "Your dash into a racer: knock speed × N"
+  },
+  {
+   "key": "race.push_dash_lift",
+   "type": "float",
+   "def": "6",
+   "min": 0.0,
+   "max": 10.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Твой рывок в соперника подбрасывает его на N u/s (0 = без подскока)",
+   "en": "Your dash into a racer lifts him N u/s (0 = no lift)"
+  },
+  {
+   "key": "race.push_bots",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "bots",
+   "wired": true,
+   "ru": "Боты тоже толкают стоящего игрока (коротко)",
+   "en": "Bots push a standing player too (briefly)"
+  },
+  {
+   "key": "race.push_bot_s",
+   "type": "float",
+   "def": "0.35",
+   "min": 0.0,
+   "max": 2.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Сколько секунд бот может толкать стоящего игрока, потом проходит мимо (игроку 1.5 с передышки)",
+   "en": "How long a bot may push a standing player before it slips past (player gets 1.5 s of rest)"
   },
   {
    "key": "race.auto_cp",
