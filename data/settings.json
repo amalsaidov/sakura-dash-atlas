@@ -1,6 +1,6 @@
 {
- "commit": "371c218",
- "built": "31.12 13:53",
+ "commit": "5ae46d4",
+ "built": "31.12 14:24",
  "groups": [
   {
    "key": "movement",
@@ -666,6 +666,17 @@
    "wired": true,
    "ru": "Ники ботов: в забеге от N бегунов видны только у первой тройки (режим «Все»; друзья в комнате всегда с ником; 33 = все ники, как раньше)",
    "en": "Bot nicknames: in a race of N+ racers only the top 3 show (setting «All»; friends in a room always keep theirs; 33 = every name, the old way)"
+  },
+  {
+   "key": "race.calm",
+   "type": "int",
+   "def": "4",
+   "min": 0.0,
+   "max": 4.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Спокойный экран: 0 = старый вид, 1 = тихий фон, 2 = чужие тише (бледнее, ники только у 3 ближних + лидера, без их пыли), 3 = чистый экран (без подсказок и ленты финиша, без «0» монет), 4 = всё вместе",
+   "en": "Calm screen: 0 = old look, 1 = quiet backdrop, 2 = others quieter (fainter, names only on the 3 nearest + leader, no dust), 3 = clean screen (no hints / finish feed / «0» coin chip), 4 = all"
   },
   {
    "key": "race.me_tag",
