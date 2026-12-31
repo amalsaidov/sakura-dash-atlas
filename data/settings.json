@@ -1,6 +1,6 @@
 {
- "commit": "dda1ef8",
- "built": "31.12 19:47",
+ "commit": "ef876eb7",
+ "built": "31.12 20:15",
  "groups": [
   {
    "key": "movement",
@@ -745,6 +745,28 @@
    "en": "Light outline around your own hero (your hero always draws above the bots)"
   },
   {
+   "key": "race.me_outline_w",
+   "type": "float",
+   "def": "0.035",
+   "min": 0.0,
+   "max": 0.08,
+   "group": "bots",
+   "wired": true,
+   "ru": "Толщина обводки своего героя, u (была 0.05)",
+   "en": "Your hero outline width, u (was 0.05)"
+  },
+  {
+   "key": "race.me_outline_a",
+   "type": "float",
+   "def": "0.6",
+   "min": 0.0,
+   "max": 1.0,
+   "group": "bots",
+   "wired": true,
+   "ru": "Прозрачность обводки своего героя (была 0.95)",
+   "en": "Your hero outline alpha (was 0.95)"
+  },
+  {
    "key": "race.death_icon",
    "type": "bool",
    "def": "true",
@@ -897,6 +919,17 @@
    "wired": true,
    "ru": "Монеты на маршруте забега: сколько прыжков пути получают дугу из 3 монет (подсказывает, куда прыгать; 0 = выкл, как раньше)",
    "en": "Race route coins: how many route jumps get an arc of 3 coins (shows where to jump; 0 = off, the old game)"
+  },
+  {
+   "key": "race.plank_jump",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "race",
+   "wired": true,
+   "ru": "Планка «как верёвка»: внутри проходимой планки можно прыгнуть ещё раз (один раз на планку за проход) — лестницы из планок проходятся тап-тап-тап",
+   "en": "Plank «like a rope»: inside a jump-through plank you can jump again (once per plank per pass) — plank ladders are climbed tap-tap-tap"
   }
  ]
 }
