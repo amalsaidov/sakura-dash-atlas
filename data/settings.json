@@ -1,6 +1,6 @@
 {
- "commit": "c9fd9c48",
- "built": "02.01 07:55",
+ "commit": "b2077d4e",
+ "built": "02.01 08:50",
  "groups": [
   {
    "key": "movement",
@@ -303,6 +303,17 @@
    "wired": true,
    "ru": "Обход угла головой: до скольких u съезжает вбок вместо удара",
    "en": "Corner correction: max head overlap that slides round, u"
+  },
+  {
+   "key": "move.step_up",
+   "type": "float",
+   "def": "0.25",
+   "min": 0.0,
+   "max": 0.6,
+   "group": "assist",
+   "wired": true,
+   "ru": "Шаг вверх на бегу: ступенька пола не выше стольких u берётся без прыжка (0 = выкл)",
+   "en": "Run step-up: a floor step up to this many u is taken without a jump (0 = off)"
   },
   {
    "key": "show.round_min_s",
