@@ -1,6 +1,6 @@
 {
- "commit": "d0a5f60c",
- "built": "02.01 13:41",
+ "commit": "3b9c184f",
+ "built": "02.01 16:54",
  "groups": [
   {
    "key": "movement",
@@ -48,8 +48,8 @@
    "max": 3.0,
    "group": "movement",
    "wired": true,
-   "ru": "Перезарядка рывка, с (от нажатия)",
-   "en": "Dash cooldown, s (from the press)"
+   "ru": "Перезарядка буста, с (от нажатия)",
+   "en": "Boost cooldown, s (from the press)"
   },
   {
    "key": "dash.force",
@@ -59,8 +59,8 @@
    "max": 40.0,
    "group": "movement",
    "wired": true,
-   "ru": "Пик скорости рывка, u/s",
-   "en": "Dash peak speed, u/s"
+   "ru": "Пик скорости буста, u/s",
+   "en": "Boost peak speed, u/s"
   },
   {
    "key": "dash.duration",
@@ -70,8 +70,8 @@
    "max": 1.0,
    "group": "movement",
    "wired": true,
-   "ru": "Длительность рывка, с",
-   "en": "Dash duration, s"
+   "ru": "Длительность буста, с",
+   "en": "Boost duration, s"
   },
   {
    "key": "move.run_speed",
@@ -173,6 +173,28 @@
    "en": "A jump off a moving plank / belt keeps its speed (0 = old: the carrier speed is lost)"
   },
   {
+   "key": "move.swing_gain",
+   "type": "float",
+   "def": "1.6",
+   "min": 0.0,
+   "max": 3.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Прыжок с качелей-маятника: скорость доски × это (1 = как обычная платформа)",
+   "en": "Jump off a pendulum swing: plank speed × this (1 = like a plain moving plank)"
+  },
+  {
+   "key": "move.swing_up",
+   "type": "float",
+   "def": "0.35",
+   "min": 0.0,
+   "max": 1.5,
+   "group": "movement",
+   "wired": true,
+   "ru": "Прыжок с качелей: доп. подброс вверх = доля скорости доски (0 = без подброса)",
+   "en": "Jump off a swing: extra lift up = share of the plank speed (0 = no lift)"
+  },
+  {
    "key": "walljump.kick_x",
    "type": "float",
    "def": "7.5",
@@ -246,8 +268,8 @@
    "max": 1.0,
    "group": "movement",
    "wired": true,
-   "ru": "Рывок в воздухе при ПАДЕНИИ: сколько вертикальной скорости остаётся (0.5 = падение смягчается, помогает перелетать ямы)",
-   "en": "Air dash while FALLING keeps this share of the vertical speed (0.5 = the fall is softened, helps across gaps)"
+   "ru": "Буст в воздухе при ПАДЕНИИ: сколько вертикальной скорости остаётся (0.5 = падение смягчается, помогает перелетать ямы)",
+   "en": "Air boost while FALLING keeps this share of the vertical speed (0.5 = the fall is softened, helps across gaps)"
   },
   {
    "key": "dash.air_rise_keep",
@@ -257,8 +279,30 @@
    "max": 1.0,
    "group": "movement",
    "wired": true,
-   "ru": "Рывок в воздухе при ПОДЪЁМЕ: сколько вертикальной скорости остаётся (1 = прыжок не режется; было 0.5 = подъём вдвое ниже)",
-   "en": "Air dash while RISING keeps this share of the vertical speed (1 = the jump is not cut; was 0.5 = the rise halved)"
+   "ru": "Буст в воздухе при ПОДЪЁМЕ: сколько вертикальной скорости остаётся (1 = прыжок не режется; было 0.5 = подъём вдвое ниже)",
+   "en": "Air boost while RISING keeps this share of the vertical speed (1 = the jump is not cut; was 0.5 = the rise halved)"
+  },
+  {
+   "key": "dash.wall_vy",
+   "type": "float",
+   "def": "20",
+   "min": 10.0,
+   "max": 30.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Буст вверх по стене: пик скорости вверх, u/s (≈ +4 u за буст)",
+   "en": "Boost up a wall: peak upward speed, u/s (≈ +4 u per boost)"
+  },
+  {
+   "key": "dash.wall_t",
+   "type": "float",
+   "def": "0.36",
+   "min": 0.15,
+   "max": 0.7,
+   "group": "movement",
+   "wired": true,
+   "ru": "Буст вверх по стене: длительность, с",
+   "en": "Boost up a wall: duration, s"
   },
   {
    "key": "jump.super_vy",
@@ -268,8 +312,63 @@
    "max": 1.4,
    "group": "movement",
    "wired": true,
-   "ru": "Суперпрыжок (рывок + прыжок): скорость вверх = сила прыжка × N (≈4.8 u при 1.15)",
-   "en": "Super jump (dash + jump): upward speed = jump force × N (≈4.8 u at 1.15)"
+   "ru": "Суперпрыжок (буст + прыжок): скорость вверх = сила прыжка × N (≈4.8 u при 1.15)",
+   "en": "Super jump (boost + jump): upward speed = jump force × N (≈4.8 u at 1.15)"
+  },
+  {
+   "key": "jump.super_tau",
+   "type": "float",
+   "def": "0.3",
+   "min": 0.05,
+   "max": 1.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Буст + прыжок: сколько держится скорость буста в полёте, τ с (0.3 ≈ дальше на ~5 u; было 0.1)",
+   "en": "Boost + jump: how long the boost speed holds in the flight, τ s (0.3 ≈ ~5 u further; was 0.1)"
+  },
+  {
+   "key": "jump.light_vy",
+   "type": "float",
+   "def": "4",
+   "min": 0.0,
+   "max": 8.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Лёгкий прыжок: у вершины (|скорость вверх/вниз| < N u/s) гравитация ослаблена (0 = выкл)",
+   "en": "Light jump: near the apex (|vy| < N u/s) gravity is eased (0 = off)"
+  },
+  {
+   "key": "jump.light_g",
+   "type": "float",
+   "def": "0.5",
+   "min": 0.2,
+   "max": 1.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Лёгкий прыжок: гравитация у вершины × (1 = как раньше, тяжело; меньше = дольше висит)",
+   "en": "Light jump: gravity near the apex × (1 = old heavy feel; lower = longer hang)"
+  },
+  {
+   "key": "box.press_mul",
+   "type": "float",
+   "def": "1.15",
+   "min": 1.0,
+   "max": 1.5,
+   "group": "movement",
+   "wired": true,
+   "ru": "Пружинный короб: прыжок в такт (у касания верха) — скорость броска × (1 = без бонуса)",
+   "en": "Spring box: a timed jump (at the top touch) throws × this speed (1 = no bonus)"
+  },
+  {
+   "key": "box.press_win",
+   "type": "float",
+   "def": "0.12",
+   "min": 0.04,
+   "max": 0.25,
+   "group": "movement",
+   "wired": true,
+   "ru": "Пружинный короб: окно «в такт» до / после касания, с",
+   "en": "Spring box: timed-press window before / after the touch, s"
   },
   {
    "key": "assist.ledge_reach",
@@ -483,7 +582,7 @@
   {
    "key": "finals.tower_grace",
    "type": "float",
-   "def": "5",
+   "def": "6.5",
    "min": 0.0,
    "max": 20.0,
    "group": "show",
@@ -763,8 +862,8 @@
    "max": 33.0,
    "group": "bots",
    "wired": true,
-   "ru": "Боты проходят сквозь игрока в забеге, если бегунов не меньше N (16 = раунды на 32 и 16; 2 = всегда; 33 = никогда, как раньше). Толкает только рывок / удар",
-   "en": "Bots pass through the player in a race of at least N racers (16 = the 32 and 16 rounds; 2 = always; 33 = never, the old bodies). Only a dash / attack pushes"
+   "ru": "Боты проходят сквозь игрока в забеге, если бегунов не меньше N (16 = раунды на 32 и 16; 2 = всегда; 33 = никогда, как раньше). Толкает только буст / удар",
+   "en": "Bots pass through the player in a race of at least N racers (16 = the 32 and 16 rounds; 2 = always; 33 = never, the old bodies). Only a boost / attack pushes"
   },
   {
    "key": "race.bot_dash_v",
@@ -774,8 +873,8 @@
    "max": 22.0,
    "group": "bots",
    "wired": true,
-   "ru": "Рывок бота в игрока (обычный забег): скорость сноса, u/s (8 ≈ 2.4 u; раньше 12–22 ≈ 7–12 u)",
-   "en": "A bot dashing into the player (regular race): knock speed, u/s (8 ≈ 2.4 u; was 12–22 ≈ 7–12 u)"
+   "ru": "Буст бота в игрока (обычный забег): скорость сноса, u/s (8 ≈ 2.4 u; раньше 12–22 ≈ 7–12 u)",
+   "en": "A bot boosting into the player (regular race): knock speed, u/s (8 ≈ 2.4 u; was 12–22 ≈ 7–12 u)"
   },
   {
    "key": "race.bot_dash_guard",
@@ -785,8 +884,8 @@
    "max": 5.0,
    "group": "bots",
    "wired": true,
-   "ru": "Защита игрока после рывка бота, с (раньше 1.2)",
-   "en": "Player guard after a bot dash shove, s (was 1.2)"
+   "ru": "Защита игрока после буста бота, с (раньше 1.2)",
+   "en": "Player guard after a bot boost shove, s (was 1.2)"
   },
   {
    "key": "race.body_push",
@@ -796,8 +895,8 @@
    "max": null,
    "group": "bots",
    "wired": true,
-   "ru": "Мягкое толкание тел: идёшь в стоящего — он едет перед тобой (оба на race.push_walk скорости), рывок — отлетает; 0 = как раньше",
-   "en": "Soft body push: walk into a standing racer and he slides ahead of you (both at race.push_walk speed), a dash knocks him away; 0 = old"
+   "ru": "Мягкое толкание тел: идёшь в стоящего — он едет перед тобой (оба на race.push_walk скорости), буст — отлетает; 0 = как раньше",
+   "en": "Soft body push: walk into a standing racer and he slides ahead of you (both at race.push_walk speed), a boost knocks him away; 0 = old"
   },
   {
    "key": "race.push_walk",
@@ -818,8 +917,8 @@
    "max": 2.0,
    "group": "bots",
    "wired": true,
-   "ru": "Твой рывок в соперника: сила сноса × N",
-   "en": "Your dash into a racer: knock speed × N"
+   "ru": "Твой буст в соперника: сила сноса × N",
+   "en": "Your boost into a racer: knock speed × N"
   },
   {
    "key": "race.push_dash_lift",
@@ -829,8 +928,8 @@
    "max": 10.0,
    "group": "bots",
    "wired": true,
-   "ru": "Твой рывок в соперника подбрасывает его на N u/s (0 = без подскока)",
-   "en": "Your dash into a racer lifts him N u/s (0 = no lift)"
+   "ru": "Твой буст в соперника подбрасывает его на N u/s (0 = без подскока)",
+   "en": "Your boost into a racer lifts him N u/s (0 = no lift)"
   },
   {
    "key": "race.push_bots",
@@ -895,8 +994,8 @@
    "max": 1.5,
    "group": "race",
    "wired": true,
-   "ru": "Шлейф за своим героем в прыжке / рывке: длина хвоста, с (0 = выкл)",
-   "en": "Ribbon trail behind your hero in jumps / dashes: tail length, s (0 = off)"
+   "ru": "Шлейф за своим героем в прыжке / бусте: длина хвоста, с (0 = выкл)",
+   "en": "Ribbon trail behind your hero in jumps / boosts: tail length, s (0 = off)"
   },
   {
    "key": "race.ghost_crumble",
