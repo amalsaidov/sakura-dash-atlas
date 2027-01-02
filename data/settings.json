@@ -1,6 +1,6 @@
 {
- "commit": "a9623ecd",
- "built": "02.01 13:05",
+ "commit": "d0a5f60c",
+ "built": "02.01 13:41",
  "groups": [
   {
    "key": "movement",
@@ -358,6 +358,17 @@
    "wired": true,
    "ru": "Старт каскадом: пауза между открытием настилов снизу вверх, с (0 = все разом на GO)",
    "en": "Cascade start: delay between start decks opening bottom-up, s (0 = all at GO)"
+  },
+  {
+   "key": "start.kit",
+   "type": "bool",
+   "def": "false",
+   "min": null,
+   "max": null,
+   "group": "show",
+   "wired": true,
+   "ru": "Свой старт у карты (M: фестивальная сцена с ярусами) вместо красной стойки",
+   "en": "Own map start (M: festival stage with tiers) instead of the red rack"
   },
   {
    "key": "show.r1_maps",
