@@ -1,6 +1,6 @@
 {
- "commit": "53418a74",
- "built": "02.01 12:35",
+ "commit": "a9623ecd",
+ "built": "02.01 13:05",
  "groups": [
   {
    "key": "movement",
@@ -435,6 +435,83 @@
    "wired": true,
    "ru": "Финал «лава»: таймер, с (кто выше всех к концу — побеждает)",
    "en": "Lava final: timer, s (highest at the end wins)"
+  },
+  {
+   "key": "finals.tower_v0",
+   "type": "float",
+   "def": "1.5",
+   "min": 0.2,
+   "max": 6.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: скорость лавы в начале, u/с",
+   "en": "Lava tower final: lava speed at the start, u/s"
+  },
+  {
+   "key": "finals.tower_v1",
+   "type": "float",
+   "def": "3.6",
+   "min": 0.5,
+   "max": 8.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: скорость лавы в конце разгона, u/с",
+   "en": "Lava tower final: lava speed after the ramp, u/s"
+  },
+  {
+   "key": "finals.tower_ramp",
+   "type": "float",
+   "def": "35",
+   "min": 5.0,
+   "max": 150.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: за сколько секунд лава разгоняется",
+   "en": "Lava tower final: seconds of the lava speed-up"
+  },
+  {
+   "key": "finals.tower_grace",
+   "type": "float",
+   "def": "5",
+   "min": 0.0,
+   "max": 20.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: секунд до начала подъёма лавы",
+   "en": "Lava tower final: seconds before the lava starts"
+  },
+  {
+   "key": "finals.tower_hold",
+   "type": "float",
+   "def": "8",
+   "min": 0.0,
+   "max": 60.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: сколько секунд лава стоит под пиком",
+   "en": "Lava tower final: seconds the lava waits under the peak"
+  },
+  {
+   "key": "finals.tower_creep",
+   "type": "float",
+   "def": "0.3",
+   "min": 0.05,
+   "max": 3.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: скорость лавы на пике, u/с (нижний горит первым)",
+   "en": "Lava tower final: lava speed over the peak, u/s (the lowest burns first)"
+  },
+  {
+   "key": "finals.time_tower",
+   "type": "float",
+   "def": "150",
+   "min": 60.0,
+   "max": 300.0,
+   "group": "show",
+   "wired": true,
+   "ru": "Финал «лавовая башня»: таймер, с (к концу выше всех — побеждает)",
+   "en": "Lava tower final: timer, s (highest at the end wins)"
   },
   {
    "key": "finals.time_saw",
