@@ -1,6 +1,6 @@
 {
- "commit": "1f472cfd",
- "built": "02.01 09:53",
+ "commit": "53418a74",
+ "built": "02.01 12:34",
  "groups": [
   {
    "key": "movement",
@@ -362,7 +362,7 @@
   {
    "key": "show.r1_maps",
    "type": "list",
-   "def": "M,C,R",
+   "def": "M,R",
    "min": null,
    "max": null,
    "group": "show",
@@ -952,6 +952,17 @@
    "wired": true,
    "ru": "Бейдж места: новое место показывается, если держится столько секунд",
    "en": "Place badge: a new place shows once it held this long, s"
+  },
+  {
+   "key": "hud.ref",
+   "type": "bool",
+   "def": "true",
+   "min": null,
+   "max": null,
+   "group": "show",
+   "wired": true,
+   "ru": "HUD в беге: только счётчик «ПРОШЛИ X из N» + кнопки (выкл = место / полоса трассы как раньше)",
+   "en": "Race HUD: only the «QUALIFIED X of N» counter + buttons (off = place chip / track bar as before)"
   },
   {
    "key": "bonus.wings_s",
