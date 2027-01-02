@@ -1,6 +1,6 @@
 {
- "commit": "a713382a",
- "built": "02.01 19:13",
+ "commit": "1c070beb",
+ "built": "02.01 19:36",
  "groups": [
   {
    "key": "movement",
@@ -127,6 +127,17 @@
    "wired": true,
    "ru": "Короткий прыжок: скорость вверх × при отпускании (0.65 = как было; 1 = короткого прыжка нет)",
    "en": "Short hop: upward speed × on release (0.65 = as before; 1 = no short hop)"
+  },
+  {
+   "key": "jump.tap_cut",
+   "type": "float",
+   "def": "0.45",
+   "min": 0.3,
+   "max": 1.0,
+   "group": "movement",
+   "wired": true,
+   "ru": "Короткое нажатие прыжка: скорость вверх × при отпускании (0.45; ?tapjump=old = jump.short_cut 0.65)",
+   "en": "Jump tap: upward speed × on release (0.45; ?tapjump=old = jump.short_cut 0.65)"
   },
   {
    "key": "jump.short_delay",
